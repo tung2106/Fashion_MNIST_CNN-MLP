@@ -1,0 +1,5 @@
+base,subset,n,both_correct,only_plus,only_base,both_wrong,net
+MLP,all,10000,8632,738,223,407,515
+MLP,Shirt,1000,621,152,78,149,74
+CNN,all,10000,8994,376,217,413,159
+CNN,Shirt,1000,682,91,73,154,18

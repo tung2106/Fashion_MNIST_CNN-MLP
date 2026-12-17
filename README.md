@@ -8,13 +8,23 @@ Dự án học sâu phân loại ảnh xám 28×28 thành 10 lớp. CNN là mô 
 | [data](data/README.md) | Dữ liệu gốc, chia tập, chuẩn hóa, augmentation | Hiểu đầu vào của mô hình |
 | [training](training/README.md) | Vòng học, cấu hình, lựa chọn mô hình | Train trên Colab GPU |
 | [evaluation](evaluation/README.md) | Tính chỉ số, đường học, ma trận nhầm và đặc trưng | Phân tích chất lượng/lỗi |
-| [demo](demo/README.md) | Ảnh mẫu và lệnh tạo hình dự đoán offline | Trình bày demo |
+| [demo](demo/README.md) | Giao diện Streamlit và lệnh tạo hình offline | Trình bày demo |
 | [reports](reports/README.md) | Báo cáo, bảng và hình đã kiểm chứng | Viết báo cáo, slide |
 | [notebooks](notebooks/README.md) | Notebook học tập và chạy Colab | Thực hành từng bước |
 | [docs](docs/README.md) | Kiến thức nền, hướng dẫn, nguồn tham khảo | Tra cứu |
 | [experiments](experiments/README.md) | Các lần chạy gốc, log, ZIP và source snapshot | Truy vết số liệu |
 | `scripts/`, `tests/`, `utils/` | Lệnh hỗ trợ, kiểm tra và đường dẫn chung | Bảo trì dự án |
 | `archive/` | Bản cũ giữ trên máy để đối chiếu | Xem lịch sử, không chạy như mã hiện hành |
+
+## Trình bày bằng Streamlit
+
+Trên Windows, nhấp đúp [demo/mo_demo.cmd](demo/mo_demo.cmd). Từ thư mục gốc cũng có thể chạy:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run demo/giao_dien.py
+```
+
+Chọn ID, bấm **Dự đoán** rồi **Hiện nhãn thật**. Mở **Đặc trưng** để xem hai tầng CNNPlus. Với ảnh 565, chọn **Che vùng** và **Giảm nhiều nhất**. Máy có dữ liệu test dùng được 10.000 ảnh. Khi thiếu bộ test, vẫn có 8 ảnh mẫu. Xem [hướng dẫn](demo/README.md) và [slide trình bày](reports/thuyet_trinh/thuyet_trinh_fashion_mnist.pptx).
 
 ## Bắt đầu
 
@@ -47,7 +57,9 @@ Cấu hình được chọn bằng validation; 3 seed có accuracy test trung b�
 
 ## Chuẩn bị demo và báo cáo
 
-Mở [báo cáo Word đầy đủ](reports/bao_cao_phan_loai_thoi_trang_hoan_chinh.docx) và [kịch bản demo 7 phút](demo/kich_ban_trinh_bay.md). Lệnh `.\demo\chay_demo.ps1 -Mau 183` chạy dự đoán CPU và mở hình; đổi thành `2914` để trình bày ví dụ sai. [Hướng dẫn demo offline](demo/README.md) có lệnh Python thay thế. [Notebook demo](notebooks/06_demo_du_doan.ipynb) có phần so sánh ba mô hình, ảnh dự đoán sai, bản đồ đặc trưng và ma trận nhầm lẫn.
+Mở báo cáo đã hiệu đính ở dạng [Word](reports/ban_nop/Bao_cao_Nhom_5_hieu_dinh.docx) hoặc [PDF](reports/ban_nop/Bao_cao_Nhom_5_hieu_dinh.pdf). Khi chuẩn bị bảo vệ, xem [slide và tài liệu ôn vấn đáp](reports/thuyet_trinh/README.md) cùng [kịch bản demo 7 phút](demo/kich_ban_trinh_bay.md).
+
+Lệnh `.\demo\chay_demo.ps1 -Mau 183` chạy dự đoán CPU và mở hình. Đổi thành `2914` để trình bày ví dụ sai. [Hướng dẫn demo offline](demo/README.md) có lệnh Python thay thế. [Notebook demo](notebooks/06_demo_du_doan.ipynb) có phần so sánh ba mô hình, ảnh dự đoán sai, bản đồ đặc trưng và ma trận nhầm lẫn.
 
 [Kiểm tra ngày 08/11/2026](reports/verification/20261108/bien_ban_kiem_tra.md): đã chạy lại 10.000 ảnh test cho mỗi checkpoint MLP/CNN/CNNPlus trên CPU; cả 30.000 nhãn dự đoán khớp kết quả Colab. Kiểm tra mã, chia dữ liệu, chuẩn hóa, bảng chỉ số và checkpoint đều đạt. Đây là kiểm tra suy luận với trọng số đã lưu, không phải lượt huấn luyện mới.
 

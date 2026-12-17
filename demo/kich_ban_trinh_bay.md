@@ -4,15 +4,27 @@
 
 Mục tiêu trong 7 phút: cho thấy mô hình dự đoán thật, giải thích đường đi của ảnh và trình bày cả kết quả đúng lẫn sai. Demo chạy CPU từ checkpoint đã train trên Colab; không cần Internet hoặc chạy lại huấn luyện.
 
-## Chuẩn bị trước buổi học
+## Demo Streamlit trong 2 phút ở slide 10–11
 
-1. Mở đúng thư mục dự án trong VS Code. Giữ đủ ba checkpoint `mlp.pt`, `cnn.pt`, `cnn_plus.pt` trong `models/checkpoints/`; Git không chứa các tệp này.
-2. Chạy kiểm tra bằng lệnh dưới. Kết quả cần có `inference_vs_original_predictions: PASS`.
+Mở `demo/mo_demo.cmd` trước khi trình bày. Kiểm tra dòng trạng thái trên cùng để biết đang dùng 10.000 ảnh test hay 8 ảnh mẫu. Mỗi lần đổi ảnh, bấm **Dự đoán** trước khi mở nhãn.
+
+| Mốc | Thao tác và lời dẫn |
+|---|---|
+| 0–35 giây | Chọn **183**. Mời cô đoán rồi bấm **Dự đoán** và **Hiện nhãn thật**. Hai CNN nhận đúng Shirt. MLP nhầm với T-shirt/top. |
+| 35–60 giây | Mở **Đặc trưng**. Hàng đầu hiển thị các phản ứng cục bộ. Mỗi điểm ở hàng sau tổng hợp thông tin từ vùng rộng hơn. Độ sáng chỉ so được trong cùng bản đồ. |
+| 60–100 giây | Chọn **565**, dự đoán, mở nhãn rồi chọn **Che vùng**. Bấm **Giảm nhiều nhất**. Ở hàng 2 cột 4, điểm T-shirt/top giảm từ 58,10% còn 31,43%, Shirt lên đầu. Đổi một vị trí để đối chiếu. |
+| 100–120 giây | Mời cô chọn ID, hoặc dùng **2914** để cho thấy softmax 99,9954% vẫn có thể sai. Quay lại slide 12 và phân biệt 608 ảnh có đổi nhãn với 4.534 lượt đổi trên 49.000 lần che. |
+
+Mỗi lần chỉ che một ô. Ô đen cũng có thể tạo biên mới nên kết quả đo độ nhạy phụ thuộc vào cách che. Nhóm chỉ tính độ chính xác trên ảnh gốc. Nếu cần, dùng ảnh chụp ở slide 10–11 và bảng so sánh ở slide 13, đồng thời nói rõ đây là kết quả lưu sẵn.
+
+## Chuẩn bị phương án dự phòng
+
+1. Mở đúng thư mục dự án trong VS Code. Ba checkpoint `mlp.pt`, `cnn.pt`, `cnn_plus.pt` trong `models/checkpoints/` và ảnh mẫu đã có trong GitHub theo bản bàn giao ngày 08/11/2026.
+2. Trên máy mới, cài theo [README demo](README.md), rồi chạy thử hai lệnh dưới. Demo không cần toàn bộ dữ liệu gốc hoặc artifact train.
 3. Chạy thử hai ảnh 183 và 2914. Giữ hai hình trong `demo/output/` làm phương án dự phòng.
-4. Mở sẵn báo cáo Word, hình đặc trưng và ma trận nhầm lẫn. Trên máy trình chiếu khác cần chép cả checkpoint, ảnh mẫu và môi trường Python phù hợp; thử trước ngày bảo vệ.
+4. Mở sẵn báo cáo Word, hình đặc trưng và ma trận nhầm lẫn. Thử trên đúng máy trình chiếu trước ngày bảo vệ. [Bộ thuyết trình và ôn vấn đáp](../reports/thuyet_trinh/README.md) có kịch bản 9–10 phút gồm 2 phút demo; bảng dưới là phương án demo riêng 7 phút.
 
 ```powershell
-.\.venv\Scripts\python.exe -m tests.kiem_tra_du_an
 .\demo\chay_demo.ps1 -Mau 183
 .\demo\chay_demo.ps1 -Mau 2914
 ```
@@ -26,7 +38,7 @@ Invoke-Item -LiteralPath 'demo/output/sample_183.png'
 
 Đổi `183` thành `2914` ở cả hai dòng để mở ví dụ sai. Để thử mà không mở cửa sổ ảnh, thêm `-KhongMoAnh` vào lệnh `chay_demo.ps1`.
 
-## Trình tự trình bày
+## Phương án 7 phút dùng lệnh và hình minh họa
 
 | Thời gian | Thao tác | Ý chính cần nói |
 |---|---|---|

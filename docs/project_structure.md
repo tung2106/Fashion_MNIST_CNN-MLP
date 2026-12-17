@@ -11,7 +11,7 @@ Phân loại trang phục/
 ├── training/     huan_luyen.py, vong_lap_huan_luyen.py, chon_mo_hinh.py, configs/
 ├── evaluation/   Chỉ số, biểu đồ, phân tích đặc trưng/lỗi
 ├── demo/         Mã dự đoán, chay_demo.ps1, kịch bản và examples/; demo offline
-├── reports/      Báo cáo Word, thông tin nhóm, figures/, results/ và verification/
+├── reports/      ban_nop/, thuyet_trinh/, thông tin nhóm, figures/, results/ và verification/
 ├── notebooks/    Bài học, notebook Colab và notebook demo
 ├── docs/         Hướng dẫn, kiến thức nền, tham khảo
 ├── experiments/  runs/ bất biến, learning/, gói mã
@@ -33,6 +33,11 @@ Phân loại trang phục/
 | `training/huan_luyen.py` | Chạy huấn luyện theo một cấu hình |
 | `training/chon_mo_hinh.py` | So sánh cấu hình và chọn mô hình |
 | `evaluation/phan_tich_ket_qua.py` | Phân tích kết quả, ảnh sai và đặc trưng |
+| `demo/mo_demo.cmd` | Mở Streamlit trên Windows |
+| `demo/giao_dien.py` và `demo/giao_dien.css` | Nút điều khiển, bảng so sánh và trình bày |
+| `demo/suy_luan.py` | Nạp tập test hoặc 8 ảnh mẫu, suy luận và lấy bản đồ kích hoạt |
+| `evaluation/che_vung.py` | Đo thay đổi điểm khi che ô 4×4 và tổng hợp riêng 1.000 ảnh Shirt |
+| `tests/kiem_tra_demo.py` | Kiểm tra kết quả che vùng bằng phép che độc lập trên CPU |
 | `demo/du_doan_anh.py` | In top 3 dự đoán của một ảnh |
 | `demo/so_sanh_mo_hinh.py` | Tạo hình so sánh ba mô hình trên cùng ảnh |
 | `demo/chay_demo.ps1` | Gọi dự đoán và mở hình để trình chiếu trên Windows |
@@ -58,7 +63,7 @@ Các đường dẫn dùng `utils.duong_dan`: ROOT, DATA_DIR, RUNS_DIR, DEFAULT_
 
 ## Quy tắc giữ kết quả
 
-Run/ZIP/source snapshot cũ giữ nguyên byte. `latest_selection.txt` là con trỏ của máy, được đổi sang tên tương đối. Models/checkpoints là bản sao có kiểm chứng hash của checkpoint đã chọn; registry ghi nguồn. Demo/examples chứa bản sao 7 ảnh thử.
+Run/ZIP/source snapshot cũ giữ nguyên byte. `latest_selection.txt` là con trỏ của máy, được đổi sang tên tương đối. Models/checkpoints là bản sao có kiểm chứng hash của checkpoint đã chọn; registry ghi nguồn. Demo/examples chứa bản sao 8 ảnh thử.
 
 Đã sao lưu mã/tài liệu trước khi chuyển tại `C:/Users/user/Documents/Codex/fashion_restructure_20261105/source_before.zip`; Git vẫn có lịch sử trước đổi. `archive/` giữ các tài liệu/mã bài học cũ không còn dùng làm chương trình hiện hành.
 
@@ -74,4 +79,4 @@ Tham khảo [Cookiecutter Data Science của DrivenData](https://cookiecutter-da
 
 Bằng chứng đợt đổi thư mục: `experiments/reorganization_20261105.json`. Kết quả: hash 253 tệp gốc và 3 bản sao checkpoint khớp; 18 dự đoán khớp; import/cú pháp/liên kết/Ruff PASS. `tests.kiem_tra_du_an` cần data và checkpoint local; khi clone GitHub cần bổ sung chúng trước khi kiểm tra inference.
 
-Kiểm chứng ngày 08/11/2026: `reports/verification/20261108/` lưu biên bản và JSON đối chiếu 30.000 dự đoán test trên ba mô hình. Báo cáo đầy đủ của nhóm nằm ở `reports/bao_cao_phan_loai_thoi_trang_hoan_chinh.docx`, có bản Markdown cùng tên; bản trước vẫn được giữ để đối chiếu.
+Thư mục `reports/verification/20261108/` lưu biên bản và JSON đối chiếu 30.000 dự đoán test trên ba mô hình. Thư mục [ban_nop](../reports/ban_nop/) chứa báo cáo đã hiệu đính ở dạng Word và PDF. Thư mục [thuyet_trinh](../reports/thuyet_trinh/) chứa slide PowerPoint, bản PDF dự phòng và tài liệu ôn vấn đáp.

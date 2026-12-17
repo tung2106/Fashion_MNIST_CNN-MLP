@@ -1,31 +1,35 @@
-# Demo phân loại ảnh thời trang
+# Demo phân loại ảnh thời trang bằng Streamlit
 
-Demo chạy offline trên CPU với checkpoint đã huấn luyện trên Colab. Mỗi lượt nạp ba checkpoint, chạy dự đoán trên cùng một ảnh Fashion-MNIST rồi hiển thị nhãn thật, dự đoán của từng mô hình và top 3 của CNNPlus.
+Nhấp đúp **mo_demo.cmd** trên Windows. Giữ cửa sổ lệnh mở trong buổi trình bày. Hoặc mở PowerShell tại thư mục gốc rồi chạy:
 
-## Chạy ngay trên máy
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run demo/giao_dien.py --server.address 127.0.0.1
+```
+
+Nếu trình duyệt không tự mở, chọn địa chỉ in trong terminal. Dừng bằng Ctrl+C. Giao diện chỉ chạy trên máy này, không gửi ảnh ra ngoài. Streamlit giữ ba mô hình trong bộ nhớ. PyTorch chạy trên CPU với trọng số cố định.
+
+1. Nhập ID rồi nhấn Enter, chọn **Ngẫu nhiên** hoặc dùng một trong ba nút mẫu. Khi đổi ảnh, kết quả cũ và nhãn thật đều được ẩn.
+2. Bấm **Dự đoán** để xem MLP, CNN cơ bản, CNNPlus và ba lớp đứng đầu của CNNPlus. Bấm **Hiện nhãn thật** để đối chiếu.
+3. Chọn **Đặc trưng**. Mỗi hàng hiển thị kênh 0–3 sau ReLU ở `features.2` và `features.12`. Mỗi hình có thang sáng riêng.
+4. Với ảnh **565**, mở **Che vùng**. Thay đổi hàng và cột từ 1 đến 7 hoặc chọn **Giảm nhiều nhất**. Ô viền cam trên lưới tương ứng với 4×4 pixel được thay bằng màu đen trên ảnh. Điểm luôn thuộc lớp đứng đầu ban đầu, kể cả khi mô hình chuyển sang lớp khác.
+
+### Dữ liệu khi đổi máy
+
+- Có hai tệp `t10k-images-idx3-ubyte` và `t10k-labels-idx1-ubyte` trong `data/raw/FashionMNIST/raw/` thì chọn được ID 0–9999. Chép đúng hai tệp này nếu muốn dùng đủ tập test trên máy khác. Không cần ảnh train.
+- Thiếu một trong hai tệp, giao diện tự dùng 8 ảnh trong `demo/examples/`. Có thể thêm `?mau=1` vào địa chỉ trang để thử chế độ này. Nếu mã kiểm tra tệp sai, dùng lại cặp tệp gốc.
+- Cần sao chép cả mã mới, thư mục `.streamlit`, ba checkpoint, ảnh mẫu và requirements.txt. Bản chỉ có mã cũ trên Git có thể thiếu Streamlit.
 
 ### Cài trên máy mới
 
-Ba checkpoint và các ảnh mẫu đã có trong GitHub. Demo chỉ cần các file này,
-không cần tải toàn bộ Fashion-MNIST hoặc chạy huấn luyện.
-Cài Python 3.12 và Git, sau đó chạy PowerShell:
+Từ thư mục dự án có mã mới, dùng Python 3.12:
 
 ```powershell
-git clone https://github.com/tung2106/Fashion_MNIST_CNN-MLP.git
-cd Fashion_MNIST_CNN-MLP
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m demo.so_sanh_mo_hinh --sample 183
-Invoke-Item -LiteralPath 'demo/output/sample_183.png'
+.\.venv\Scripts\python.exe -m streamlit run demo/giao_dien.py
 ```
 
-Thay `183` bằng `2914` để minh họa một dự đoán sai. Sau khi cài thư viện,
-demo chạy offline trên CPU. Báo cáo mới nằm ở
-`reports/bao_cao_phan_loai_thoi_trang_hoan_chinh.docx`.
-
-Trên macOS/Linux, tạo môi trường bằng `python3 -m venv .venv`, dùng
-`.venv/bin/python` thay cho `.\.venv\Scripts\python.exe` trong các lệnh,
-rồi mở ảnh PNG trong `demo/output/`.
+### Khi cần lưu hình dự phòng
 
 Lệnh gọn để dự đoán và tự mở hình: `.\demo\chay_demo.ps1 -Mau 183`.
 Đổi `183` thành `2914` để xem ví dụ sai. [Kịch bản trình bày](kich_ban_trinh_bay.md) có thứ tự demo 7 phút, câu hỏi thường gặp và cách chuẩn bị máy.
@@ -40,11 +44,11 @@ Invoke-Item -LiteralPath 'demo/output/sample_183.png'
 Invoke-Item -LiteralPath 'demo/output/sample_2914.png'
 ```
 
-Có thể đổi ID thành 19, 1, 6, 4 hoặc 3531. Lệnh đầu trong mỗi cặp chạy dự đoán thật và lưu hình. Lệnh sau mở hình để trình chiếu. Khi cần, giữ sẵn hai hình đã xuất để mở trực tiếp. Nếu chuyển sang máy khác, cần môi trường Python với các thư viện trong [requirements.txt](../requirements.txt) và ba checkpoint trong `models/checkpoints`.
+Có thể đổi ID thành 19, 1, 6, 4, 565 hoặc 3531. Lệnh đầu trong mỗi cặp chạy dự đoán thật và lưu hình. Lệnh sau mở hình để trình chiếu. Khi cần, giữ sẵn hai hình đã xuất để mở trực tiếp. Nếu chuyển sang máy khác, cần môi trường Python với các thư viện trong [requirements.txt](../requirements.txt) và ba checkpoint trong `models/checkpoints`.
 
 [Notebook trình bày](../notebooks/06_demo_du_doan.ipynb) có các ô và hình kết quả theo đúng thứ tự bên dưới. Để chạy lại trong VS Code, chọn kernel Python của dự án có `ipykernel`.
 
-## Trình bày trong 5–7 phút
+## Trình bày với ảnh xuất sẵn khi không mở được giao diện
 
 | Thời lượng | Thao tác | Nội dung để nói |
 |---|---|---|

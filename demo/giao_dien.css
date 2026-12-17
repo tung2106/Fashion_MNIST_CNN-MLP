@@ -1,0 +1,40 @@
+.stMainBlockContainer { padding: 3.6rem 2.5rem 1.5rem; max-width: 1300px }
+.masthead, .intro, .stage>div, .baseline, .experiment, .maps {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.masthead { padding: 10px 18px; background: #102d44; color: #e9f4ff; border-radius: 8px; font-size: 15px }
+.masthead b { font-size: 20px; color: #fff }
+.intro { flex-wrap: wrap; color: #415e77 }
+.intro h1 { margin: 0; padding: 0; font-size: clamp(26px, 3vw, 38px); letter-spacing: -.04em }
+.stage { background: #060e18; color: #d5e5f6; border-radius: 12px; padding: 14px 17px; font-size: 15px }
+.stage b { color: white }
+.photo { position: relative; width: min(100%, clamp(208px, 34vh, 344px)); margin: 4px auto }
+.photo img, .maps img { width: 100%; aspect-ratio: 1; image-rendering: pixelated; display: block }
+.patch { position: absolute; width: calc(100% / 7); aspect-ratio: 1; background: black; outline: 2px solid #ffad4c }
+.maps { margin-top: 9px }
+.maps img { width: min(22%, 14vh); border-radius: 5px }
+.baseline { border-top: 1px solid #d6e1eb; padding: 14px 0; font-size: 18px }
+.baseline b { color: #125b96 }
+table.comparison { border-collapse: collapse; width: 100%; font-size: 17px }
+.comparison th, .comparison td { padding: 10px 2px; text-align: left; border: none; border-bottom: 1px solid #d6e1eb }
+.comparison th { background: white; font-weight: bold }
+.comparison :is(td,th):nth-child(n+3) { text-align: right }
+.good { color: #037453 }
+.bad { color: #b03721 }
+.score { display: grid; grid-template-columns: 6.6em 1fr 5.8em; align-items: center; gap: 10px; margin: 6px 0 }
+.score span:last-child { text-align: right; font-variant-numeric: tabular-nums }
+.score div { background: #edf2f8; border-radius: 4px; overflow: hidden }
+.score i { display: block; height: 14px; background: #86add4 }
+.score:first-child i { background: #005fba }
+.experiment { justify-content: flex-start; gap: 6% }
+.matrix { width: min(45%, 240px); flex-shrink: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px }
+.matrix i { border-radius: 3px; aspect-ratio: 1 }
+.matrix .selected { outline: 3px solid #db6706 }
+.experiment strong { display: block; margin: 12px 0; font-size: 1.27em }
+@media(max-width: 950px) {
+    .stMainBlockContainer { padding-inline: 1rem }
+    .comparison :is(td, th), .masthead, .stage, .experiment { font-size: 13px }
+    .masthead b { font-size: 15px }
+    .experiment strong { font-size: 1.05em }
+    .score { font-size: 14px }
+}

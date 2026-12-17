@@ -40,5 +40,11 @@
     "true_label": 6,
     "predicted_label": 6,
     "top_score": 0.8176885
+  },
+  {
+    "sample_id": 565,
+    "true_label": 6,
+    "predicted_label": 0,
+    "top_score": 0.5809900760650635
   }
 ]
