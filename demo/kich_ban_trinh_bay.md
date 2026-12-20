@@ -2,27 +2,30 @@
 
 Đề tài: **Phân loại ảnh thời trang bằng CNN**. Giảng viên: **Dương Hiền Thanh**.
 
-Mục tiêu trong 7 phút: cho thấy mô hình dự đoán thật, giải thích đường đi của ảnh và trình bày cả kết quả đúng lẫn sai. Demo chạy CPU từ checkpoint đã train trên Colab; không cần Internet hoặc chạy lại huấn luyện.
+## Trình tự quay 6 phút 20 giây
 
-## Demo Streamlit trong 2 phút ở slide 10–11
-
-Mở `demo/mo_demo.cmd` trước khi trình bày. Kiểm tra dòng trạng thái trên cùng để biết đang dùng 10.000 ảnh test hay 8 ảnh mẫu. Mỗi lần đổi ảnh, bấm **Dự đoán** trước khi mở nhãn.
+Mở `demo/mo_demo.cmd` trước khi trình bày. Chạy thử ảnh 183, chọn lại **Ảnh #183** để xóa kết quả và ẩn nhãn. Chuyển về slide 1 rồi mới bắt đầu quay. Ứng dụng dùng CPU và các trọng số đã học trên Colab.
 
 | Mốc | Thao tác và lời dẫn |
 |---|---|
-| 0–35 giây | Chọn **183**. Mời cô đoán rồi bấm **Dự đoán** và **Hiện nhãn thật**. Hai CNN nhận đúng Shirt. MLP nhầm với T-shirt/top. |
-| 35–60 giây | Mở **Đặc trưng**. Hàng đầu hiển thị các phản ứng cục bộ. Mỗi điểm ở hàng sau tổng hợp thông tin từ vùng rộng hơn. Độ sáng chỉ so được trong cùng bản đồ. |
-| 60–100 giây | Chọn **565**, dự đoán, mở nhãn rồi chọn **Che vùng**. Bấm **Giảm nhiều nhất**. Ở hàng 2 cột 4, điểm T-shirt/top giảm từ 58,10% còn 31,43%, Shirt lên đầu. Đổi một vị trí để đối chiếu. |
-| 100–120 giây | Mời cô chọn ID, hoặc dùng **2914** để cho thấy softmax 99,9954% vẫn có thể sai. Quay lại slide 12 và phân biệt 608 ảnh có đổi nhãn với 4.534 lượt đổi trên 49.000 lần che. |
+| 0:00–2:15 | Slide 1–4. Nêu đầu vào và đầu ra. Đọc biểu đồ chia tập từ trái sang phải, đơn vị nghìn ảnh. Slide 4 dùng ảnh 183, kênh 0. |
+| 2:15–3:35 | Slide 5–6. Nêu độ chính xác kiểm thử. Chỉ hai nhóm cột trên slide 6. So với điểm ảnh, dùng độ tương phản giúp tách sơ mi và áo khoác tốt hơn nhưng cho kết quả thấp hơn ở cặp sơ mi và áo phông. |
+| 3:35–4:05 | Slide 7. Chỉ cột vàng, 94 trong 227 ảnh sơ mi sai bị nhầm thành áo phông. Kết luận và nêu hướng thử ảnh thực tế. |
+| 4:05–4:15 | Slide 8. Mời cô quan sát hai ảnh rồi nhấn **Alt + Tab** sang trình duyệt đã mở web Streamlit của nhóm. |
+| 4:15–4:55 | Chọn **Ảnh #183**, bấm **Dự đoán**. Chỉ lần lượt ba cột từ trái qua phải. Bấm **Hiện nhãn thật**. MLP chọn áo phông, hai CNN nhận đúng áo sơ mi. |
+| 4:55–5:10 | Mở **Đặc trưng**, giữ **Kênh 0**. Chỉ ảnh gốc, Tích chập 1 rồi Tích chập 4. Màu vàng thể hiện kích hoạt mạnh trong từng bản đồ. Vùng tiếp nhận tăng từ 3 × 3 tới 14 × 14 pixel. |
+| 5:10–5:30 | Chọn **Ảnh #565**, bấm **Dự đoán** và **Hiện nhãn thật**. Chỉ CNN cơ bản nhận đúng sơ mi. CNNPlus chọn áo phông. |
+| 5:30–5:55 | Mở **Che vùng**, bấm **Giảm nhiều nhất**. Chỉ viền vàng ở hàng 2, cột 4 và so sánh hai ảnh. Điểm áo phông giảm từ 58,10% xuống 31,43%, tức 26,67 điểm phần trăm. Áo sơ mi lên đầu. Có 15/49 vị trí làm đổi dự đoán. |
+| 5:55–6:20 | Nhấn **Alt + Tab** về PowerPoint rồi sang slide 9 để chốt hai kết quả vừa chạy trên web. Phép che đo độ nhạy, chưa thể kết luận mô hình đã nhận ra cổ áo. Sang slide 10 cảm ơn cô và dừng ghi. |
 
-Mỗi lần chỉ che một ô. Ô đen cũng có thể tạo biên mới nên kết quả đo độ nhạy phụ thuộc vào cách che. Nhóm chỉ tính độ chính xác trên ảnh gốc. Nếu cần, dùng ảnh chụp ở slide 10–11 và bảng so sánh ở slide 13, đồng thời nói rõ đây là kết quả lưu sẵn.
+Nếu ứng dụng gặp lỗi, mở slide 9 và nói rõ đây là kết quả đã lưu. Hình dự phòng gồm [ba dự đoán](../reports/figures/streamlit_183.png), [hai bản đồ](../reports/figures/streamlit_dac_trung_183.png) và [ảnh trước, sau khi che](../reports/figures/streamlit_565.png).
 
 ## Chuẩn bị phương án dự phòng
 
 1. Mở đúng thư mục dự án trong VS Code. Ba checkpoint `mlp.pt`, `cnn.pt`, `cnn_plus.pt` trong `models/checkpoints/` và ảnh mẫu đã có trong GitHub theo bản bàn giao ngày 08/11/2026.
 2. Trên máy mới, cài theo [README demo](README.md), rồi chạy thử hai lệnh dưới. Demo không cần toàn bộ dữ liệu gốc hoặc artifact train.
 3. Chạy thử hai ảnh 183 và 2914. Giữ hai hình trong `demo/output/` làm phương án dự phòng.
-4. Mở sẵn báo cáo Word, hình đặc trưng và ma trận nhầm lẫn. Thử trên đúng máy trình chiếu trước ngày bảo vệ. [Bộ thuyết trình và ôn vấn đáp](../reports/thuyet_trinh/README.md) có kịch bản 9–10 phút gồm 2 phút demo; bảng dưới là phương án demo riêng 7 phút.
+4. Mở [bộ thuyết trình và ôn vấn đáp](../reports/thuyet_trinh/README.md). Phần dưới dùng để thử máy và luyện trả lời, nằm ngoài thời gian quay.
 
 ```powershell
 .\demo\chay_demo.ps1 -Mau 183
@@ -37,17 +40,6 @@ Invoke-Item -LiteralPath 'demo/output/sample_183.png'
 ```
 
 Đổi `183` thành `2914` ở cả hai dòng để mở ví dụ sai. Để thử mà không mở cửa sổ ảnh, thêm `-KhongMoAnh` vào lệnh `chay_demo.ps1`.
-
-## Phương án 7 phút dùng lệnh và hình minh họa
-
-| Thời gian | Thao tác | Ý chính cần nói |
-|---|---|---|
-| 0:00–0:45 | Giới thiệu bài toán | Phân loại ảnh xám 28×28 thành 10 lớp. Fashion-MNIST có 70.000 ảnh: 54.000 train, 6.000 validation, 10.000 test. CNN là mô hình chính, MLP là đối chứng. |
-| 0:45–2:15 | Chạy ảnh 183 và mở hình | Nhãn thật là Shirt. MLP đoán T-shirt/top; CNN và CNNPlus đoán đúng. MLP trải ảnh thành 784 số; CNN học các mẫu cục bộ bằng bộ lọc dùng chung. Nhãn thật chỉ dùng đối chiếu sau dự đoán. |
-| 2:15–3:15 | Chạy ảnh 2914 | Đây là Sneaker, CNNPlus đoán Ankle boot với điểm softmax khoảng 99,9954%. Điểm cao không bảo đảm đúng. Hai ảnh demo là ví dụ minh họa, không đại diện cho accuracy toàn tập. |
-| 3:15–4:30 | Mở `reports/results/20261104/features_19.png` và `features_2914.png` | Chuẩn hóa là tiền xử lý; bản đồ kích hoạt được tạo qua các bộ lọc CNN đã học. So sánh tầng đầu và tầng sâu, trên ảnh đúng và sai. Không gán chắc chắn mỗi kênh là “cổ áo” hay “đế giày”. |
-| 4:30–5:45 | Mở ma trận nhầm lẫn và bảng test | MLP 88,55%; CNN 92,11%; CNNPlus 93,70%. CNNPlus đúng 9.370/10.000 ảnh. Shirt là lớp khó: recall 77,30%; 94 ảnh Shirt bị đoán thành T-shirt/top. |
-| 5:45–7:00 | Chỉ đường đi trong mã và kết luận | `chuan_bi_du_lieu.py` → `kien_truc_mo_hinh.py` → `vong_lap_huan_luyen.py` → `danh_gia_mo_hinh.py`. Khi demo, `du_doan.py` nạp trọng số và dùng lại chuẩn hóa. Giới hạn: ảnh điện thoại chưa được đánh giá; mô hình vẫn sai; không tuyên bố tối ưu tuyệt đối. |
 
 ## Những câu cần giải thích được
 

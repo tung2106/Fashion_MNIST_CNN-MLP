@@ -34,14 +34,14 @@ Phân loại trang phục/
 | `training/chon_mo_hinh.py` | So sánh cấu hình và chọn mô hình |
 | `evaluation/phan_tich_ket_qua.py` | Phân tích kết quả, ảnh sai và đặc trưng |
 | `demo/mo_demo.cmd` | Mở Streamlit trên Windows |
-| `demo/giao_dien.py` và `demo/giao_dien.css` | Nút điều khiển, bảng so sánh và trình bày |
+| `demo/giao_dien.py` và `demo/giao_dien.css` | Ba cột dự đoán, bản đồ kích hoạt theo kênh và so sánh ảnh trước, sau che |
 | `demo/suy_luan.py` | Nạp tập test hoặc 8 ảnh mẫu, suy luận và lấy bản đồ kích hoạt |
 | `evaluation/che_vung.py` | Đo thay đổi điểm khi che ô 4×4 và tổng hợp riêng 1.000 ảnh Shirt |
 | `tests/kiem_tra_demo.py` | Kiểm tra kết quả che vùng bằng phép che độc lập trên CPU |
 | `demo/du_doan_anh.py` | In top 3 dự đoán của một ảnh |
 | `demo/so_sanh_mo_hinh.py` | Tạo hình so sánh ba mô hình trên cùng ảnh |
 | `demo/chay_demo.ps1` | Gọi dự đoán và mở hình để trình chiếu trên Windows |
-| `demo/kich_ban_trinh_bay.md` | Trình tự demo 7 phút, câu hỏi bảo vệ và chuẩn bị máy |
+| `demo/kich_ban_trinh_bay.md` | Trình tự quay 6 phút 20 giây, câu hỏi bảo vệ và chuẩn bị máy |
 | `scripts/xem_du_lieu.py` | Xem ảnh, nhãn và pixel |
 | `scripts/dong_goi_colab.py` | Đóng gói mã nguồn để chạy Colab |
 | `utils/kiem_tra_gpu.py` | Kiểm tra môi trường Colab GPU trước khi train |

@@ -4,7 +4,6 @@ import argparse
 import json
 from pathlib import Path
 
-from matplotlib import pyplot as plt
 from PIL import Image
 
 from models.du_doan import load_model, predict_image
@@ -20,6 +19,8 @@ CHECKPOINTS = {
 
 
 def render_sample(sample_id):
+    from matplotlib import pyplot as plt
+
     samples = json.loads((EXAMPLES / "labels.json").read_text(encoding="utf-8"))
     labels_by_id = {row["sample_id"]: row["true_label"] for row in samples}
     if sample_id not in labels_by_id:
@@ -98,6 +99,8 @@ def render_sample(sample_id):
 
 
 def main():
+    from matplotlib import pyplot as plt
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sample", type=int, default=19, help="ID ảnh trong tập test")
     parser.add_argument("--output", type=Path, help="Đường dẫn lưu hình PNG")

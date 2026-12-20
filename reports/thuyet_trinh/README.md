@@ -1,23 +1,25 @@
 # Thuyết trình và ôn vấn đáp
 
-- [PowerPoint có lời dẫn](thuyet_trinh_fashion_mnist.pptx) gồm 14 slide chính và 4 slide dự phòng. Mở phần ghi chú để xem lời dẫn và nguồn của mỗi slide.
-- [PDF dự phòng](thuyet_trinh_fashion_mnist.pdf) dùng khi không mở được PowerPoint.
-- [Tài liệu Word ôn vấn đáp](on_van_dap_va_demo.docx) gồm 45 câu hỏi dự kiến, câu trả lời và kịch bản demo trong 11 trang.
+- [PowerPoint 10 slide](thuyet_trinh_fashion_mnist.pptx) có ghi chú lời dẫn, các mốc thời gian và nguồn minh họa.
+- [PDF dự phòng](thuyet_trinh_fashion_mnist.pdf) có cùng 10 slide.
+- [Ôn vấn đáp và demo](on_van_dap_va_demo.docx) gồm 45 câu hỏi dự kiến. Trang 9 hướng dẫn thao tác. Trang 11 có bảng chia thời gian.
 
-Trình bày slide 1–14 trong khoảng 9 phút 30 giây, gồm 2 phút minh họa trên Streamlit. Xem bảng thời gian ở trang 11 của tài liệu ôn.
+## Trình tự quay 6 phút 20 giây
 
-| Slide | Nội dung cần giải thích | Câu ôn |
+| Thời gian | Màn hình | Nội dung |
 |---|---|---|
-| 1–5 | Dữ liệu, kiểm tra ảnh trùng, so sánh MLP và CNN, vai trò của gradient và Adam | 1–18 |
-| 6–8 | Cách chọn cấu hình, độ chính xác, Precision và Recall của lớp sơ mi | 19–24, 33–35, 37–39 |
-| 9–11 | Bản đồ đặc trưng, hai ô có cùng độ sáng trung bình, phép đo trên 2.400 ảnh kiểm định | 25–32, 40 |
-| 12–14 | Hai ảnh sơ mi, tác động của che vùng và giới hạn khi dùng ảnh thực tế | 41–45 |
-| 15–18 | Softmax, đường học, ví dụ tích chập và cách tính chênh lệch 159 ảnh | 10, 20–22, 35–38 |
+| 0:00–0:50 | Slide 1–2 | Bài toán, đầu vào 28 × 28 và một nhãn trong 10 lớp |
+| 0:50–2:15 | Slide 3–4 | Đọc ba cột theo đơn vị nghìn ảnh, so sánh MLP và CNN, xem kênh 0 trên ảnh 183 |
+| 2:15–3:35 | Slide 5–6 | Phân biệt độ chính xác kiểm thử và tỷ lệ ảnh gần lớp mình hơn trên hai cặp áo |
+| 3:35–4:05 | Slide 7 | Đọc biểu đồ 227 ảnh sơ mi bị phân loại sai. Chỉ cột vàng gồm 94 ảnh nhầm thành áo phông, nêu hướng phát triển |
+| 4:05–4:15 | Slide 8 | Giới thiệu ảnh 183 và 565, chưa tiết lộ nhãn |
+| 4:15–5:55 | Trình duyệt | Nhấn Alt + Tab sang web Streamlit và [thao tác trực tiếp](../../demo/kich_ban_trinh_bay.md) với ảnh 183 và 565 |
+| 5:55–6:20 | Slide 9–10 | Đối chiếu hai kết quả, nêu giới hạn của phép che và cảm ơn cô |
 
-## Demo
-
-Mở [ứng dụng Streamlit](../../demo/README.md) trước khi trình bày. Chọn ảnh 183, bấm **Dự đoán** rồi **Hiện nhãn thật**. Lặp lại với ảnh 565, mở **Che vùng** và chọn hàng 2, cột 4. Nếu dùng ảnh chụp ở slide 12–13 thay cho thao tác trực tiếp, hãy nói rõ đây là kết quả đã lưu.
+Mở [ứng dụng](../../demo/README.md) trước khi ghi hình. Nếu cần dùng ảnh chụp ở slide 9, hãy nói rõ đây là kết quả đã lưu.
 
 ## Đối chiếu số liệu
 
-[Báo cáo đã hiệu đính](../ban_nop/Bao_cao_Nhom_5_hieu_dinh.pdf) trình bày cách đo ở trang 16 và Bảng 5.5 ở trang 28. Kết quả [so sánh đặc trưng](../results/dac_trung/README.md) dùng nhãn thật ở từng cặp lớp. Độ chính xác [kiểm thử mười lớp](../results/20261104/test_comparison.csv) của bản demo seed 42 là 93,70%. [Phép che vùng](../results/che_vung/README.md) khảo sát độ nhạy trên 1.000 ảnh sơ mi.
+- [Báo cáo](../ban_nop/Bao_cao_Nhom_5_hieu_dinh.pdf) trình bày cách đo ở trang 16, Bảng 5.5 ở trang 28 và giao diện ở trang 29–30.
+- [Phép đo đặc trưng](../results/dac_trung/README.md) dùng nhãn thật trên từng cặp lớp. [Độ chính xác kiểm thử](../results/20261104/test_comparison.csv) của CNNPlus seed 42 là 93,70% trên 10.000 ảnh gốc.
+- [Phép che vùng](../results/che_vung/README.md) khảo sát độ nhạy trên 1.000 ảnh sơ mi. Ở ảnh 565, hai điểm 58,10% và 31,43% đều thuộc lớp áo phông.

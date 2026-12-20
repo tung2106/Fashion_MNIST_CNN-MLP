@@ -9,9 +9,10 @@ Nhấp đúp **mo_demo.cmd** trên Windows. Giữ cửa sổ lệnh mở trong b
 Nếu trình duyệt không tự mở, chọn địa chỉ in trong terminal. Dừng bằng Ctrl+C. Giao diện chỉ chạy trên máy này, không gửi ảnh ra ngoài. Streamlit giữ ba mô hình trong bộ nhớ. PyTorch chạy trên CPU với trọng số cố định.
 
 1. Nhập ID rồi nhấn Enter, chọn **Ngẫu nhiên** hoặc dùng một trong ba nút mẫu. Khi đổi ảnh, kết quả cũ và nhãn thật đều được ẩn.
-2. Bấm **Dự đoán** để xem MLP, CNN cơ bản, CNNPlus và ba lớp đứng đầu của CNNPlus. Bấm **Hiện nhãn thật** để đối chiếu.
-3. Chọn **Đặc trưng**. Mỗi hàng hiển thị kênh 0–3 sau ReLU ở `features.2` và `features.12`. Mỗi hình có thang sáng riêng.
-4. Với ảnh **565**, mở **Che vùng**. Thay đổi hàng và cột từ 1 đến 7 hoặc chọn **Giảm nhiều nhất**. Ô viền cam trên lưới tương ứng với 4×4 pixel được thay bằng màu đen trên ảnh. Điểm luôn thuộc lớp đứng đầu ban đầu, kể cả khi mô hình chuyển sang lớp khác.
+2. Chọn **Ảnh #183**, bấm **Dự đoán**. Đọc ba cột MLP, CNN cơ bản, CNNPlus và ba thanh điểm của CNNPlus. Bấm **Hiện nhãn thật**. Dấu ✓ và ✕ cho biết từng mô hình đúng hay sai. Điểm softmax thuộc một ảnh, còn độ chính xác ban đầu tính trên 10.000 ảnh.
+3. Mở **Đặc trưng** ở **Kênh 0**. Từ trái qua phải là ảnh gốc và kích hoạt sau ReLU tại lớp tích chập 1 (`features.2`, 28 × 28) và 4 (`features.12`, 14 × 14). Thử đổi kênh từ 0 đến 3. Vùng vàng biểu thị phản hồi mạnh trong từng bản đồ. Mỗi bản đồ có thang riêng và hai lớp dùng các bộ lọc khác nhau. [Xem ảnh minh họa](../reports/figures/streamlit_dac_trung_183.png).
+4. Chọn **Ảnh #565**, bấm **Dự đoán**, **Hiện nhãn thật** rồi **Che vùng**. Chọn hàng, cột từ 1 đến 7 hoặc bấm **Giảm nhiều nhất**. Viền vàng chỉ ô 4 × 4 pixel đã tô đen và vị trí tương ứng trên lưới. Xanh càng đậm, điểm lớp ban đầu càng giảm.
+5. Đối chiếu [ảnh trước và sau che](../reports/figures/streamlit_565.png). Ở hàng 2, cột 4, điểm **áo phông** giảm từ 58,10% xuống 31,43% (26,67 điểm phần trăm). Áo sơ mi lên đầu. Đây là phép thử độ nhạy, chưa đủ xác định nguyên nhân nhầm. Ảnh gốc và trọng số giữ nguyên.
 
 ### Dữ liệu khi đổi máy
 

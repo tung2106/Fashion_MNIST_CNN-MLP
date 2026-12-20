@@ -1,40 +1,192 @@
-.stMainBlockContainer { padding: 3.6rem 2.5rem 1.5rem; max-width: 1300px }
-.masthead, .intro, .stage>div, .baseline, .experiment, .maps {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+/* Màu và kiểu chữ của bài thuyết trình. */
+.stMain {
+    --navy: #0a2049;
+    --blue: #1556b8;
+    --yellow: #ffcd39;
+    --muted: #475e80;
+    --line: #d9e3f2;
+    --paper: #fff;
+    --side: clamp(156px, 29vh, 300px);
 }
-.masthead { padding: 10px 18px; background: #102d44; color: #e9f4ff; border-radius: 8px; font-size: 15px }
-.masthead b { font-size: 20px; color: #fff }
-.intro { flex-wrap: wrap; color: #415e77 }
-.intro h1 { margin: 0; padding: 0; font-size: clamp(26px, 3vw, 38px); letter-spacing: -.04em }
-.stage { background: #060e18; color: #d5e5f6; border-radius: 12px; padding: 14px 17px; font-size: 15px }
-.stage b { color: white }
-.photo { position: relative; width: min(100%, clamp(208px, 34vh, 344px)); margin: 4px auto }
-.photo img, .maps img { width: 100%; aspect-ratio: 1; image-rendering: pixelated; display: block }
-.patch { position: absolute; width: calc(100% / 7); aspect-ratio: 1; background: black; outline: 2px solid #ffad4c }
-.maps { margin-top: 9px }
-.maps img { width: min(22%, 14vh); border-radius: 5px }
-.baseline { border-top: 1px solid #d6e1eb; padding: 14px 0; font-size: 18px }
-.baseline b { color: #125b96 }
-table.comparison { border-collapse: collapse; width: 100%; font-size: 17px }
-.comparison th, .comparison td { padding: 10px 2px; text-align: left; border: none; border-bottom: 1px solid #d6e1eb }
-.comparison th { background: white; font-weight: bold }
-.comparison :is(td,th):nth-child(n+3) { text-align: right }
-.good { color: #037453 }
-.bad { color: #b03721 }
-.score { display: grid; grid-template-columns: 6.6em 1fr 5.8em; align-items: center; gap: 10px; margin: 6px 0 }
-.score span:last-child { text-align: right; font-variant-numeric: tabular-nums }
+.stMainBlockContainer { max-width: 1340px; padding: 1rem 2.5rem 2rem }
+[data-testid="stHeader"] { background: transparent; height: 0 }
+[data-testid="stToolbar"] { top: 0; right: 0 }
+.stMain [data-testid="stHtml"] {
+    font: 17px/1.35 "Segoe UI", Arial, sans-serif;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+}
+.stMain :is(h1,h2,h3) {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: -.025em;
+    line-height: 1.2;
+    margin: 0;
+    padding: 0;
+}
+.stMain h2 { font-size: clamp(22px, 2.15vw, 30px) }
+.stMain h3 { font-size: clamp(18px, 1.6vw, 22px) }
+.masthead, .compare, .reading, .scale, .context, .stage>div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+.masthead {
+    background: var(--navy);
+    padding: 14px 28px;
+    border-radius: 14px;
+    color: var(--paper);
+}
+.masthead>div:first-child { display: flex; align-items: center; gap: 24px }
+.masthead b {
+    color: var(--yellow);
+    font-size: clamp(18px, 2vw, 24px);
+    padding-right: 24px;
+    border-right: 1px solid #627392;
+}
+.masthead h1 { color: white; font-size: clamp(25px, 2.65vw, 36px) }
+.masthead>div:last-child { text-align: right; font-weight: 600 }
+.masthead span { display: block; color: #c6d7f1; font-size: 15px; font-weight: 400 }
+.stMain button p { font-size: 16px; font-weight: 600 }
+.stMain button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px }
+.st-key-controls button[kind="secondary"] { background: var(--paper) }
+.st-key-controls button[kind="primary"] { background: var(--blue) }
+.st-key-workspace {
+    padding: 20px 26px;
+    background: var(--paper);
+    border-radius: 16px;
+    border: 1px solid var(--line);
+}
+.st-key-workspace [data-testid="stNumberInputContainer"] { border: 1px solid #b8cbe3 }
+.context { justify-content: flex-end; flex-wrap: wrap; gap: 8px; color: var(--muted) }
+.context b { font-size: 21px; color: var(--navy) }
+.context span { color: var(--blue) }
+.note { color: var(--muted); font-size: 16px; margin-top: 14px; line-height: 1.4 }
+
+/* Ảnh gốc và ba mô hình trên cùng một hàng. */
+.compare { gap: 3% }
+.stage {
+    width: 34%;
+    flex-shrink: 0;
+    color: white;
+    background: #040e20;
+    padding: 16px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+.stage span { font-weight: 400; color: #c6d7f1 }
+.stage img, .triptych img { display: block; width: 100%; aspect-ratio: 1; image-rendering: pixelated }
+.stage img { width: min(100%, 42vh, 380px); margin: 12px auto }
+.stage b { color: var(--yellow); font-size: clamp(18px, 1.8vw, 26px) }
+.answers { flex: 1; min-width: 0 }
+.prompt { color: var(--muted); margin: 22px 0 0 }
+.models, .triptych { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)) }
+.models { margin: 16px 0 22px; background: #f1f5fb; padding: 18px 0; border-radius: 10px }
+.models section { color: var(--muted); padding: 0 16px; font-size: 16px }
+.models section+section { border-left: 1px solid #c4d2e8 }
+.models b { color: var(--navy) }
+.models b.correct,.models b.wrong { float: right; font-size: 15px }
+.models b.correct { color: #006642 }
+.models b.wrong { color: #a32624 }
+.models strong { display: block; color: var(--blue); font-size: clamp(20px, 2vw, 28px); line-height: 1.15; margin: 10px 0 }
+.rank { font-size: 18px }
+.score { display: grid; grid-template-columns: 7.1em 1fr 5.6em; align-items: center; gap: 12px; margin-top: 10px }
+.score b { text-align: right }
 .score div { background: #edf2f8; border-radius: 4px; overflow: hidden }
-.score i { display: block; height: 14px; background: #86add4 }
-.score:first-child i { background: #005fba }
-.experiment { justify-content: flex-start; gap: 6% }
-.matrix { width: min(45%, 240px); flex-shrink: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px }
-.matrix i { border-radius: 3px; aspect-ratio: 1 }
-.matrix .selected { outline: 3px solid #db6706 }
-.experiment strong { display: block; margin: 12px 0; font-size: 1.27em }
-@media(max-width: 950px) {
-    .stMainBlockContainer { padding-inline: 1rem }
-    .comparison :is(td, th), .masthead, .stage, .experiment { font-size: 13px }
-    .masthead b { font-size: 15px }
-    .experiment strong { font-size: 1.05em }
-    .score { font-size: 14px }
+.score i { display: block; height: 15px; background: #78a9e4 }
+.score:first-of-type i { background: var(--blue) }
+
+/* Cùng kích thước để dễ đối chiếu bản đồ và vị trí che. */
+.triptych { gap: 16px; text-align: center; align-items: start }
+.triptych section { display: block; color: var(--muted) }
+.triptych section h3 { color: var(--navy) }
+.triptych section b { color: var(--navy) }
+.triptych section>img, .masked, .matrix { width: min(100%, var(--side)); aspect-ratio: 1; margin: 8px auto }
+.masked { position: relative }
+.patch { position: absolute; width: calc(100% / 7); aspect-ratio: 1; outline: 3px solid var(--yellow); box-shadow: 0 0 0 4px var(--navy) }
+.matrix { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px }
+.matrix i { border-radius: 3px }
+.matrix .selected { outline: 3px solid var(--yellow); outline-offset: -1px; box-shadow: 0 0 0 3px var(--navy); z-index: 1 }
+.reading {
+    background: #eef4ff;
+    padding: 12px 22px;
+    margin-top: 16px;
+    border-radius: 10px;
+    font-weight: 500;
+    gap: 28px;
+}
+.scale { font-weight: 600; gap: 10px }
+.scale i { width: 132px; height: 14px; border-radius: 3px; background: linear-gradient(to right,#440154,#3b528b,#21918c,#5ec962,#fde725) }
+.effect { background: var(--navy); color: white; font-size: clamp(17px,1.55vw,22px); justify-content: space-around }
+.effect strong { color: var(--yellow); font-size: clamp(22px,2.2vw,32px) }
+@media (min-width: 961px) and (max-height: 735px) {
+    .stMainBlockContainer { padding-block: 8px }
+    .masthead { padding-block: 9px }
+    .st-key-workspace { padding-block: 12px }
+    .reading { margin-top: 10px; padding-block: 8px }
+    .note { margin-top: 8px }
+}
+@media (max-width: 1130px) {
+    .stMainBlockContainer { padding: .8rem 1rem }
+    .st-key-workspace { padding: 16px }
+    .models section { padding: 0 10px; font-size: 15px }
+    .models b.correct,.models b.wrong { font-size: 13px }
+    .stMain button p { font-size: 14px }
+    .stage { width: 31%; padding: 12px }
+}
+@media (max-width: 960px) {
+    .masthead>div:first-child { display: block }
+    .masthead b { border: 0 }
+    .st-key-controls>[data-testid="stHorizontalBlock"] { flex-direction: column }
+    .st-key-controls>[data-testid="stHorizontalBlock"]>[data-testid="stColumn"] { width: 100% }
+    .models b.correct,.models b.wrong { float: none; display: block }
+    .effect { gap: 10px; flex-wrap: wrap }
+    .stage>div { flex-wrap: wrap; gap: 4px }
+    .context { font-size: 15px }
+}
+@media (max-width: 760px) {
+    .stMainBlockContainer { padding: .5rem }
+    .st-key-workspace { padding: 12px }
+    .masthead { padding: 12px 14px; gap: 6px; flex-wrap: wrap }
+    .masthead>div:last-child { font-size: 0 }
+    .masthead span { font-size: 13px }
+    .masthead h1 { font-size: 22px }
+    .masthead b { font-size: 16px }
+    .compare { flex-direction: column; gap: 14px }
+    .answers,.stage { width: 100% }
+    .stage img { width: min(48vw,220px) }
+    .context { justify-content: center }
+    .stMain [data-testid="stHtml"] { font-size: 15px }
+    .stMain h2 { font-size: 21px }
+    .stMain h3 { font-size: 15px }
+    .models { margin: 10px 0; padding: 10px 0 }
+    .models section { font-size: 13px; padding: 0 5px }
+    .models strong { font-size: 17px }
+    .rank { font-size: 15px }
+    .score { gap: 5px }
+    .triptych { gap: 8px; font-size: 14px }
+    .triptych h3 { min-height: 2.4em; display: flex; align-items: center }
+    .reading { margin-top: 12px; padding: 10px; gap: 8px; flex-direction: column }
+    .note { font-size: 14px }
+    .st-key-controls [data-testid="stHorizontalBlock"] { gap: 5px }
+    .st-key-picks [data-testid="stHorizontalBlock"],
+    .st-key-position [data-testid="stHorizontalBlock"] {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1.35fr;
+        gap: 5px;
+    }
+    .st-key-picks [data-testid="stHorizontalBlock"] { grid-template-columns: repeat(6, minmax(0,1fr)) }
+    :is(.st-key-picks,.st-key-position) [data-testid="stColumn"] {
+        min-width: 0 !important;
+        width: 100% !important;
+    }
+    .st-key-picks [data-testid="stColumn"] { grid-column: span 2 }
+    .st-key-picks [data-testid="stColumn"]:nth-child(-n+2) { grid-column: span 3 }
+    .st-key-position [data-testid="stNumberInputContainer"] input { padding-inline: 5px }
+    .st-key-position [data-testid="stNumberInputContainer"] button { width: 24px }
+    .st-key-controls button { padding-inline: 1px }
+    .stMain button p { font-size: 13px }
+    .matrix { gap: 1px }
+    .matrix .selected, .patch { outline-width: 2px; box-shadow: 0 0 0 1px var(--navy) }
 }
