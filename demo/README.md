@@ -16,14 +16,15 @@ Nếu trình duyệt không tự mở, chọn địa chỉ in trong terminal. D�
 
 ### Dữ liệu khi đổi máy
 
-- Có hai tệp `t10k-images-idx3-ubyte` và `t10k-labels-idx1-ubyte` trong `data/raw/FashionMNIST/raw/` thì chọn được ID 0–9999. Chép đúng hai tệp này nếu muốn dùng đủ tập test trên máy khác. Không cần ảnh train.
-- Thiếu một trong hai tệp, giao diện tự dùng 8 ảnh trong `demo/examples/`. Có thể thêm `?mau=1` vào địa chỉ trang để thử chế độ này. Nếu mã kiểm tra tệp sai, dùng lại cặp tệp gốc.
-- Clone hoặc giải nén toàn bộ dự án để có đủ mã, cấu hình, ba bộ trọng số và 8 ảnh mẫu. Tạo môi trường mới trên từng máy, tránh chép thư mục `.venv` từ máy cũ.
+- Hai tệp lệnh ở thư mục gốc tự tải riêng ảnh và nhãn kiểm thử từ [Fashion-MNIST của Zalando](https://github.com/zalandoresearch/fashion-mnist/tree/master/data/fashion). Nếu nguồn này lỗi, chương trình thử bản sao trên máy chủ TensorFlow. Dung lượng tải khoảng 4,43 MB, sau giải nén khoảng 7,85 MB.
+- Chương trình lưu `t10k-images-idx3-ubyte` và `t10k-labels-idx1-ubyte` trong `data/raw/FashionMNIST/raw/`. Mỗi lần mở, chương trình đối chiếu SHA-256 với tập đã dùng trên Colab. Chỉ tệp thiếu hoặc không khớp mới được tải lại. Không tải ảnh huấn luyện.
+- Khi có đủ dữ liệu, giao diện ghi **10.000 ảnh kiểm thử · CPU**, cho chọn ID **0–9999** và chạy được khi ngoại tuyến. Nếu chưa đủ, có thể dùng 8 ảnh dự phòng. Đóng demo rồi mở lại `2_Chay_demo.cmd` khi có Internet để thử lại. Nếu đã có hai tệp gốc, có thể chép vào đúng thư mục trên.
+- Trên máy đã cài phiên bản cũ, cập nhật mã rồi mở lại `2_Chay_demo.cmd`. Nếu chạy lệnh Python thủ công, dùng `python -m data.tai_du_lieu_demo` trong môi trường dự án trước khi mở Streamlit. Thêm `?mau=1` vào địa chỉ trang để thử riêng 8 ảnh mẫu.
 
 ### Cài trên máy mới
 
 1. Dùng Windows x64, kết nối Internet và nhấp đúp [1_Cai_dat.cmd](../1_Cai_dat.cmd) để chuẩn bị trước. Nếu thiếu Python 3.12 64-bit, nhấn **C** để đồng ý cài bằng WinGet cho tài khoản hiện tại hoặc **K** để tự cài.
-2. Đợi tạo môi trường `.venv`, cài các thư viện và kiểm tra ba mô hình trên 8 ảnh mẫu. Khi thấy **Đã cài đặt và kiểm tra xong**, mở [2_Chay_demo.cmd](../2_Chay_demo.cmd). Những lần sau chỉ cần mở tệp thứ hai.
+2. Đợi tạo môi trường `.venv`, cài các thư viện, tải và xác minh đủ 10.000 ảnh cùng nhãn. Bước cuối thử ba mô hình trên 8 ảnh mẫu để kiểm tra nhanh. Mở [2_Chay_demo.cmd](../2_Chay_demo.cmd) để trình bày.
 3. Mở ảnh **183** và chọn **Dự đoán** để thử. Sau khi cài đặt, demo dùng được khi không có mạng.
 
 Nếu máy thiếu WinGet, cài [Python 3.12 cho Windows 64-bit](https://www.python.org/downloads/windows/) rồi mở lại tệp cài đặt. Nếu tải thư viện bị ngắt, kiểm tra kết nối và chạy lại `1_Cai_dat.cmd`. Nếu môi trường cũ báo sai phiên bản Python, đóng demo, đổi tên thư mục `.venv` để giữ bản cũ rồi cài lại.
@@ -33,6 +34,7 @@ Có thể cài thủ công bằng PowerShell từ thư mục gốc nếu máy đ
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m data.tai_du_lieu_demo
 .\.venv\Scripts\python.exe -m streamlit run demo/giao_dien.py
 ```
 

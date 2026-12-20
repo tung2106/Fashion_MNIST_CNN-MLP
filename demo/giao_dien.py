@@ -37,9 +37,12 @@ VIEWS = ("So sánh", "Đặc trưng", "Che vùng")
 @st.cache_resource(show_spinner="Đang nạp ba mô hình trên CPU…")
 def load_resources(samples_only):
     torch.set_num_threads(min(4, torch.get_num_threads()))
-    return Gallery(samples_only), {
-        name: load_model(p) for name, p in CHECKPOINTS.items()
-    }
+    try:
+        gallery = Gallery(samples_only)
+    except (OSError, ValueError):
+        # Tệp kiểm thử hỏng vẫn có thể được sửa ở lần mở tiếp theo.
+        gallery = Gallery(samples_only=True)
+    return gallery, {name: load_model(p) for name, p in CHECKPOINTS.items()}
 
 
 def photo(image, alt):
@@ -276,11 +279,18 @@ def show_mask(image, data):
       <div class="note">Xanh càng đậm, điểm càng giảm. Viền vàng chỉ ô đang che. Ô đen có thể tạo thêm đường biên.</div>""")
 
 
+samples_only = st.query_params.get("mau") == "1"
 try:
-    gallery, models = load_resources(st.query_params.get("mau") == "1")
+    gallery, models = load_resources(samples_only)
 except (FileNotFoundError, ValueError) as error:
     st.error(f"Không thể mở dữ liệu hoặc trọng số. {error}")
     st.stop()
+
+if not gallery.full and not samples_only:
+    st.warning(
+        "Đang dùng 8 ảnh mẫu. Kết nối Internet và mở lại 2_Chay_demo.cmd "
+        "để tải đủ 10.000 ảnh kiểm thử."
+    )
 
 if "sample" not in state or (not gallery.full and state.sample not in gallery.samples):
     reset(183)

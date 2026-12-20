@@ -6,7 +6,7 @@ set "PYTHONUTF8=1"
 set "venv=.venv\Scripts\python.exe"
 set "check=import sys; sys.exit(0 if sys.version_info[:2] == (3, 12) and sys.maxsize > 2**32 else 1)"
 
-echo [1/3] Kiểm tra Python 3.12 64-bit và môi trường của dự án...
+echo [1/4] Kiểm tra Python 3.12 64-bit và môi trường của dự án...
 if exist "%venv%" goto :packages
 call :find_python
 if defined python_cmd goto :create
@@ -28,13 +28,21 @@ if errorlevel 1 (
     echo Môi trường .venv không dùng được. Đổi tên thư mục .venv rồi chạy lại.
     goto :failed
 )
-echo [2/3] Cài thư viện vào .venv. Lần đầu cần Internet và có thể mất vài phút.
+echo [2/4] Cài thư viện vào .venv. Lần đầu cần Internet và có thể mất vài phút.
 "%venv%" -m pip install --disable-pip-version-check --only-binary=:all: -r requirements.txt
 if errorlevel 1 goto :failed
-echo [3/3] Thử 3 mô hình trên 8 ảnh mẫu bằng CPU...
+echo [3/4] Chuẩn bị 10.000 ảnh kiểm thử và nhãn. Lần đầu tải khoảng 4,43 MB.
+set "limited="
+"%venv%" -m data.tai_du_lieu_demo
+if errorlevel 1 set "limited=1"
+echo [4/4] Thử 3 mô hình trên 8 ảnh mẫu bằng CPU...
 "%venv%" -c "import streamlit, matplotlib; from tests.kiem_tra_demo import main; main(samples_only=True)"
 if errorlevel 1 goto :failed
-echo Đã cài đặt và kiểm tra xong.
+if defined limited (
+    echo Chỉ có 8 ảnh mẫu dự phòng. Mở lại 2_Chay_demo.cmd khi có mạng để tải đủ.
+) else (
+    echo Đã cài đặt và kiểm tra xong.
+)
 popd
 if /i "%~1"=="--auto" exit /b 0
 echo Nhấp đúp 2_Chay_demo.cmd để mở chương trình.

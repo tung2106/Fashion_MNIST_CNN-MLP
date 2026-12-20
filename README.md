@@ -10,14 +10,14 @@ Tải toàn bộ dự án bằng **Code → Download ZIP** rồi giải nén, ho
 git clone https://github.com/tung2106/Fashion_MNIST_CNN-MLP.git
 ```
 
-Mở thư mục vừa tải, nhấp đúp **[2_Chay_demo.cmd](2_Chay_demo.cmd)**. Tệp này tự gọi trình cài đặt lần đầu nếu thiếu Streamlit trong `.venv`.
+Mở thư mục vừa tải và nhấp đúp **[2_Chay_demo.cmd](2_Chay_demo.cmd)**. Lần đầu cần Internet để cài thư viện và tải **10.000 ảnh kiểm thử cùng nhãn**. Mở giao diện và kiểm tra dòng **10.000 ảnh kiểm thử · CPU**. Có thể chọn ID từ **0 đến 9999**.
 
 | Tệp ở thư mục gốc | Khi nào dùng |
 |---|---|
-| [1_Cai_dat.cmd](1_Cai_dat.cmd) | Cài trước buổi trình bày hoặc cài lại thư viện. Cần Internet lần đầu. Nếu thiếu Python 3.12 64-bit, tệp sẽ hỏi trước khi cài bằng WinGet. |
-| [2_Chay_demo.cmd](2_Chay_demo.cmd) | Mở giao diện Streamlit. Giữ cửa sổ lệnh mở, nhấn Ctrl+C để dừng. |
+| [1_Cai_dat.cmd](1_Cai_dat.cmd) | Cài trước buổi trình bày, tải tập kiểm thử và thử ba mô hình. Nếu thiếu Python 3.12 64-bit, tệp sẽ hỏi trước khi cài bằng WinGet. |
+| [2_Chay_demo.cmd](2_Chay_demo.cmd) | Tự gọi cài đặt nếu cần, kiểm tra dữ liệu và mở Streamlit. Giữ cửa sổ lệnh mở, nhấn Ctrl+C để dừng. |
 
-Sau khi cài, demo chạy ngoại tuyến trên CPU với ba mô hình đã học và 8 ảnh mẫu. Không cần Colab hoặc GPU. Xem [cách dùng đủ 10.000 ảnh kiểm thử](demo/README.md#dữ-liệu-khi-đổi-máy) và [hướng dẫn cài đặt](demo/README.md#cài-trên-máy-mới).
+Sau lần tải thành công, demo chạy ngoại tuyến trên CPU. Nếu tải tập kiểm thử bị gián đoạn, giao diện dùng 8 ảnh mẫu dự phòng. Đóng demo và mở lại khi có mạng để tự tải phần còn thiếu. Xem [chi tiết dữ liệu](demo/README.md#dữ-liệu-khi-đổi-máy) và [hướng dẫn cài đặt](demo/README.md#cài-trên-máy-mới).
 
 ## Cấu trúc dự án
 

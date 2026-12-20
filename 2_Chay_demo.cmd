@@ -3,7 +3,10 @@ setlocal EnableExtensions DisableDelayedExpansion
 chcp 65001 >nul
 pushd "%~dp0" || exit /b 1
 set "PYTHONUTF8=1"
-if not exist ".venv\Scripts\streamlit.exe" (
+if exist ".venv\Scripts\streamlit.exe" (
+    ".venv\Scripts\python.exe" -m data.tai_du_lieu_demo
+    if errorlevel 1 echo Dùng 8 ảnh mẫu dự phòng nếu chưa có đủ dữ liệu.
+) else (
     call 1_Cai_dat.cmd --auto
     if errorlevel 1 (
         popd

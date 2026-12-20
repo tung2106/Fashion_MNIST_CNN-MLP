@@ -5,8 +5,9 @@ import json
 import torch
 from PIL import Image
 
+from data.tai_du_lieu_demo import IMAGES, LABELS
 from demo.so_sanh_mo_hinh import EXAMPLES
-from evaluation.che_vung import IMAGES, LABELS, occlusion, test_arrays
+from evaluation.che_vung import occlusion, test_arrays
 from models.du_doan import predict_image
 
 

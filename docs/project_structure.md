@@ -6,7 +6,7 @@ Ngày 07/11, file code, notebook, cấu hình và tài liệu học tập đư�
 
 ```text
 Phân loại trang phục/
-├── 1_Cai_dat.cmd       Cài môi trường Windows và thử 3 mô hình trên 8 ảnh
+├── 1_Cai_dat.cmd       Cài môi trường Windows, tải 10.000 ảnh và thử 3 mô hình
 ├── 2_Chay_demo.cmd     Mở demo Streamlit, tự gọi cài đặt lần đầu
 ├── models/       Kiến trúc, inference, checkpoints, registry
 ├── data/         chuan_bi_du_lieu.py và raw/FashionMNIST
@@ -29,6 +29,7 @@ Phân loại trang phục/
 
 | File | Nội dung |
 |---|---|
+| `data/tai_du_lieu_demo.py` | Tải ảnh và nhãn kiểm thử, kiểm tra SHA-256 và dùng lại tệp hợp lệ khi mở demo |
 | `data/chuan_bi_du_lieu.py` | Chuẩn bị ảnh, chia tập, chuẩn hóa và gom batch |
 | `models/kien_truc_mo_hinh.py` | Kiến trúc MLP, CNN và các biến thể |
 | `training/vong_lap_huan_luyen.py` | Vòng học, tính loss, cập nhật trọng số và lưu checkpoint |

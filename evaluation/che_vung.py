@@ -7,23 +7,18 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from data.tai_du_lieu_demo import IMAGES, LABELS, SHA256, valid_file
 from models.du_doan import load_model
-from utils.duong_dan import DATA_DIR, DEFAULT_CHECKPOINT, ROOT, SELECTED_RUN_ID
+from utils.duong_dan import DEFAULT_CHECKPOINT, ROOT, SELECTED_RUN_ID
 
-RAW = DATA_DIR / "FashionMNIST" / "raw"
-IMAGES = RAW / "t10k-images-idx3-ubyte"
-LABELS = RAW / "t10k-labels-idx1-ubyte"
 GRID = 7
 SIDE = 4
 
 
 def test_arrays():
     """Đọc đúng cặp tệp IDX mà nhóm đã dùng trên Colab."""
-    for path, digest in [
-        (IMAGES, "5b4141f0afbad91edebe8549f8fcffe087ea10ca49f1dbef5c9a5cd8815ce37b"),
-        (LABELS, "0402a96d92fd2663957122ceb108a494c5af83dab82d92729df917d7dec38c34"),
-    ]:
-        if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+    for path, digest in SHA256.items():
+        if not valid_file(path, digest):
             raise ValueError(
                 f"Sai mã kiểm tra của {path.name}. Hãy dùng đúng tập test."
             )
