@@ -28,5 +28,5 @@
 
 - [Bảy cấu hình ở seed 42](../results/20261104/validation_comparison.csv) được so sánh bằng Macro-F1 kiểm định. Với mỗi cấu hình, nhóm giữ vòng có mức mất mát kiểm định thấp nhất. [Đường học CNNPlus](../results/20261104/CNNPlus_history.csv) gồm 30 vòng.
 - [Kết quả kiểm thử](../results/20261104/test_comparison.csv) cho thấy CNNPlus nhận đúng 9.370 ảnh ở seed 42. Ba lần dùng seed 42, 123 và 2026 cho độ chính xác trung bình 93,80%.
-- [Phép đo đặc trưng](../results/dac_trung/README.md) đối chiếu trung bình độ tương đồng cosin trên từng cặp lớp. Cột 91% ở slide 11 làm tròn từ 1.088/1.200 ảnh kiểm định của cặp sơ mi và áo khoác. Xem thêm Bảng 5.5 trong [báo cáo](../ban_nop/Bao_cao_Nhom_5_hieu_dinh.pdf).
+- [Phép đo đặc trưng](../results/dac_trung/README.md) đối chiếu trung bình độ tương đồng cosin trên từng cặp lớp. Cột 91% ở slide 11 làm tròn từ 1.088/1.200 ảnh kiểm định của cặp sơ mi và áo khoác. Xem thêm Bảng 5.5 trong [báo cáo](../ban_nop/Bao_cao_Nhom_5.pdf).
 - [Phép che vùng](../results/che_vung/README.md) khảo sát độ nhạy trên 1.000 ảnh sơ mi. Ở ảnh 565, hai điểm 58,10% và 31,43% đều thuộc lớp áo phông.

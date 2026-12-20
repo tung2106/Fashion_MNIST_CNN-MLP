@@ -1,6 +1,6 @@
 # Báo cáo và kết quả trình bày
 
-- **Báo cáo đã hiệu đính** gồm [bản Word](ban_nop/Bao_cao_Nhom_5_hieu_dinh.docx) và [bản PDF 39 trang](ban_nop/Bao_cao_Nhom_5_hieu_dinh.pdf).
+- **Báo cáo đã hiệu đính** gồm [bản Word](ban_nop/Bao_cao_Nhom_5.docx) và [bản PDF 39 trang](ban_nop/Bao_cao_Nhom_5.pdf).
 - [Bộ thuyết trình và tài liệu ôn vấn đáp](thuyet_trinh/README.md) gồm 15 slide và 45 câu hỏi ôn tập. Slide 2 giới thiệu sáu chương của báo cáo. Slide 5–8 giải thích mô hình, cách huấn luyện và chọn cấu hình. Slide 9–11 phân tích kết quả và đặc trưng. Slide 12–13 minh họa hai ảnh trên Streamlit.
 - Bìa không đánh số. Lời nói đầu, mục lục và hai danh mục nằm ở trang i–v. Chương 1 bắt đầu từ trang 1.
 - Trang 4–5 so sánh MLP với CNN. Trang 14–16 trình bày cách kiểm tra ảnh trùng và thiết kế đặc trưng. Trang 25–30 phân tích lỗi, điểm softmax, đặc trưng, phép che vùng và ứng dụng Streamlit. Tài liệu tham khảo nằm ở trang 32–33.

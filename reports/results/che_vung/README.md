@@ -24,4 +24,4 @@ Phân tích ngày 17/12/2026 dùng checkpoint `cnn_plus_aug` seed 42 từ run `s
 
 Từ thư mục gốc, với Python trong môi trường dự án, chạy `python -m tests.kiem_tra_demo` để kiểm tra các ảnh mẫu, đối chiếu 49 ô bằng cách che trực tiếp trước chuẩn hóa và kiểm tra lại số liệu tổng hợp nếu có tập test. Chạy `python -m evaluation.che_vung` khi cần tạo lại `shirt.json` với đúng hai tệp test IDX. Cả hai dùng chế độ suy luận.
 
-[Báo cáo](../../ban_nop/Bao_cao_Nhom_5_hieu_dinh.pdf) trình bày phép thử ở mục 5.9 và [giao diện Streamlit](../../../demo/README.md) ở mục 5.10.
+[Báo cáo](../../ban_nop/Bao_cao_Nhom_5.pdf) trình bày phép thử ở mục 5.9 và [giao diện Streamlit](../../../demo/README.md) ở mục 5.10.
