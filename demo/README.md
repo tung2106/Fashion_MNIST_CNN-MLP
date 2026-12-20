@@ -1,6 +1,6 @@
 # Demo phân loại ảnh thời trang bằng Streamlit
 
-Nhấp đúp **mo_demo.cmd** trên Windows. Giữ cửa sổ lệnh mở trong buổi trình bày. Hoặc mở PowerShell tại thư mục gốc rồi chạy:
+Trên Windows, mở **[2_Chay_demo.cmd](../2_Chay_demo.cmd)** ở thư mục gốc. Lần đầu tệp này tự gọi trình cài đặt khi chưa có Streamlit trong `.venv`. Lối mở cũ [mo_demo.cmd](mo_demo.cmd) vẫn dùng được. Nếu đã cài, bạn cũng có thể mở PowerShell tại thư mục gốc và chạy lệnh sau.
 
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run demo/giao_dien.py --server.address 127.0.0.1
@@ -18,11 +18,17 @@ Nếu trình duyệt không tự mở, chọn địa chỉ in trong terminal. D�
 
 - Có hai tệp `t10k-images-idx3-ubyte` và `t10k-labels-idx1-ubyte` trong `data/raw/FashionMNIST/raw/` thì chọn được ID 0–9999. Chép đúng hai tệp này nếu muốn dùng đủ tập test trên máy khác. Không cần ảnh train.
 - Thiếu một trong hai tệp, giao diện tự dùng 8 ảnh trong `demo/examples/`. Có thể thêm `?mau=1` vào địa chỉ trang để thử chế độ này. Nếu mã kiểm tra tệp sai, dùng lại cặp tệp gốc.
-- Cần sao chép cả mã mới, thư mục `.streamlit`, ba checkpoint, ảnh mẫu và requirements.txt. Bản chỉ có mã cũ trên Git có thể thiếu Streamlit.
+- Clone hoặc giải nén toàn bộ dự án để có đủ mã, cấu hình, ba bộ trọng số và 8 ảnh mẫu. Tạo môi trường mới trên từng máy, tránh chép thư mục `.venv` từ máy cũ.
 
 ### Cài trên máy mới
 
-Từ thư mục dự án có mã mới, dùng Python 3.12:
+1. Dùng Windows x64, kết nối Internet và nhấp đúp [1_Cai_dat.cmd](../1_Cai_dat.cmd) để chuẩn bị trước. Nếu thiếu Python 3.12 64-bit, nhấn **C** để đồng ý cài bằng WinGet cho tài khoản hiện tại hoặc **K** để tự cài.
+2. Đợi tạo môi trường `.venv`, cài các thư viện và kiểm tra ba mô hình trên 8 ảnh mẫu. Khi thấy **Đã cài đặt và kiểm tra xong**, mở [2_Chay_demo.cmd](../2_Chay_demo.cmd). Những lần sau chỉ cần mở tệp thứ hai.
+3. Mở ảnh **183** và chọn **Dự đoán** để thử. Sau khi cài đặt, demo dùng được khi không có mạng.
+
+Nếu máy thiếu WinGet, cài [Python 3.12 cho Windows 64-bit](https://www.python.org/downloads/windows/) rồi mở lại tệp cài đặt. Nếu tải thư viện bị ngắt, kiểm tra kết nối và chạy lại `1_Cai_dat.cmd`. Nếu môi trường cũ báo sai phiên bản Python, đóng demo, đổi tên thư mục `.venv` để giữ bản cũ rồi cài lại.
+
+Có thể cài thủ công bằng PowerShell từ thư mục gốc nếu máy đã có Python 3.12.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -32,8 +38,8 @@ py -3.12 -m venv .venv
 
 ### Khi cần lưu hình dự phòng
 
-Lệnh gọn để dự đoán và tự mở hình: `.\demo\chay_demo.ps1 -Mau 183`.
-Đổi `183` thành `2914` để xem ví dụ sai. [Kịch bản trình bày](kich_ban_trinh_bay.md) có thứ tự demo 7 phút, câu hỏi thường gặp và cách chuẩn bị máy.
+Chạy `.\demo\chay_demo.ps1 -Mau 183` để dự đoán và mở hình.
+Đổi `183` thành `2914` để xem ví dụ sai. [Kịch bản trình bày](kich_ban_trinh_bay.md) có thứ tự thuyết trình và demo trong 6 phút 20 giây, câu hỏi thường gặp và cách chuẩn bị máy.
 
 Mở terminal PowerShell ở thư mục gốc dự án và chạy từng cặp lệnh.
 

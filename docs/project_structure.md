@@ -6,6 +6,8 @@ Ngày 07/11, file code, notebook, cấu hình và tài liệu học tập đư�
 
 ```text
 Phân loại trang phục/
+├── 1_Cai_dat.cmd       Cài môi trường Windows và thử 3 mô hình trên 8 ảnh
+├── 2_Chay_demo.cmd     Mở demo Streamlit, tự gọi cài đặt lần đầu
 ├── models/       Kiến trúc, inference, checkpoints, registry
 ├── data/         chuan_bi_du_lieu.py và raw/FashionMNIST
 ├── training/     huan_luyen.py, vong_lap_huan_luyen.py, chon_mo_hinh.py, configs/
@@ -33,7 +35,7 @@ Phân loại trang phục/
 | `training/huan_luyen.py` | Chạy huấn luyện theo một cấu hình |
 | `training/chon_mo_hinh.py` | So sánh cấu hình và chọn mô hình |
 | `evaluation/phan_tich_ket_qua.py` | Phân tích kết quả, ảnh sai và đặc trưng |
-| `demo/mo_demo.cmd` | Mở Streamlit trên Windows |
+| `demo/mo_demo.cmd` | Lối mở cũ gọi `2_Chay_demo.cmd` ở thư mục gốc |
 | `demo/giao_dien.py` và `demo/giao_dien.css` | Ba cột dự đoán, bản đồ kích hoạt theo kênh và so sánh ảnh trước, sau che |
 | `demo/suy_luan.py` | Nạp tập test hoặc 8 ảnh mẫu, suy luận và lấy bản đồ kích hoạt |
 | `evaluation/che_vung.py` | Đo thay đổi điểm khi che ô 4×4 và tổng hợp riêng 1.000 ảnh Shirt |

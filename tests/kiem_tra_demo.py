@@ -13,9 +13,9 @@ from utils.ho_tro_thuc_nghiem import file_hash
 
 
 @torch.inference_mode()
-def main():
+def main(*, samples_only=False):
     torch.set_num_threads(3)
-    gallery = Gallery()
+    gallery = Gallery(samples_only=samples_only)
     mini = Gallery(samples_only=True)
     models = {key: load_model(path) for key, path in CHECKPOINTS.items()}
     report = json.loads((ROOT / "reports/results/che_vung/shirt.json").read_text())

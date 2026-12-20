@@ -2,6 +2,25 @@
 
 Dự án học sâu phân loại ảnh xám 28×28 thành 10 lớp. CNN là mô hình chính; MLP làm đối chứng. Mã được tổ chức theo chức năng, dùng chung cho huấn luyện, đánh giá và demo.
 
+## Chạy ngay sau khi clone trên Windows
+
+Tải toàn bộ dự án bằng **Code → Download ZIP** rồi giải nén, hoặc dùng Git.
+
+```powershell
+git clone https://github.com/tung2106/Fashion_MNIST_CNN-MLP.git
+```
+
+Mở thư mục vừa tải, nhấp đúp **[2_Chay_demo.cmd](2_Chay_demo.cmd)**. Tệp này tự gọi trình cài đặt lần đầu nếu thiếu Streamlit trong `.venv`.
+
+| Tệp ở thư mục gốc | Khi nào dùng |
+|---|---|
+| [1_Cai_dat.cmd](1_Cai_dat.cmd) | Cài trước buổi trình bày hoặc cài lại thư viện. Cần Internet lần đầu. Nếu thiếu Python 3.12 64-bit, tệp sẽ hỏi trước khi cài bằng WinGet. |
+| [2_Chay_demo.cmd](2_Chay_demo.cmd) | Mở giao diện Streamlit. Giữ cửa sổ lệnh mở, nhấn Ctrl+C để dừng. |
+
+Sau khi cài, demo chạy ngoại tuyến trên CPU với ba mô hình đã học và 8 ảnh mẫu. Không cần Colab hoặc GPU. Xem [cách dùng đủ 10.000 ảnh kiểm thử](demo/README.md#dữ-liệu-khi-đổi-máy) và [hướng dẫn cài đặt](demo/README.md#cài-trên-máy-mới).
+
+## Cấu trúc dự án
+
 | Thư mục | Có gì? | Mở khi cần |
 |---|---|---|
 | [models](models/README.md) | Kiến trúc MLP/CNN, nạp mô hình, checkpoint đã chọn | Xem mô hình, dùng trọng số cho demo |
@@ -18,7 +37,7 @@ Dự án học sâu phân loại ảnh xám 28×28 thành 10 lớp. CNN là mô 
 
 ## Trình bày bằng Streamlit
 
-Trên Windows, nhấp đúp [demo/mo_demo.cmd](demo/mo_demo.cmd). Từ thư mục gốc cũng có thể chạy:
+Sau khi cài đặt, có thể dùng [2_Chay_demo.cmd](2_Chay_demo.cmd) hoặc chạy lệnh sau tại thư mục gốc.
 
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run demo/giao_dien.py
