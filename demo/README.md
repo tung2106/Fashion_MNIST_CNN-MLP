@@ -41,7 +41,7 @@ py -3.12 -m venv .venv
 ### Khi cần lưu hình dự phòng
 
 Chạy `.\demo\chay_demo.ps1 -Mau 183` để dự đoán và mở hình.
-Đổi `183` thành `2914` để xem ví dụ sai. [Kịch bản trình bày](kich_ban_trinh_bay.md) có thứ tự thuyết trình và demo trong 6 phút 20 giây, câu hỏi thường gặp và cách chuẩn bị máy.
+Đổi `183` thành `2914` để xem ví dụ sai. [Kịch bản trình bày](kich_ban_trinh_bay.md) có thứ tự thuyết trình và demo trong 7 phút, câu hỏi thường gặp và cách chuẩn bị máy.
 
 Mở terminal PowerShell ở thư mục gốc dự án và chạy từng cặp lệnh.
 

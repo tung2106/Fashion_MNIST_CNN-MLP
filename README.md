@@ -76,7 +76,7 @@ Cấu hình được chọn bằng validation; 3 seed có accuracy test trung b�
 
 ## Chuẩn bị demo và báo cáo
 
-Mở báo cáo đã hiệu đính ở dạng [Word](reports/ban_nop/Bao_cao_Nhom_5_hieu_dinh.docx) hoặc [PDF](reports/ban_nop/Bao_cao_Nhom_5_hieu_dinh.pdf). Khi chuẩn bị bảo vệ, xem [10 slide và tài liệu ôn vấn đáp](reports/thuyet_trinh/README.md) cùng [trình tự quay 6 phút 20 giây](demo/kich_ban_trinh_bay.md).
+Mở báo cáo đã hiệu đính ở dạng [Word](reports/ban_nop/Bao_cao_Nhom_5_hieu_dinh.docx) hoặc [PDF](reports/ban_nop/Bao_cao_Nhom_5_hieu_dinh.pdf). Khi chuẩn bị bảo vệ, xem [15 slide và tài liệu ôn vấn đáp](reports/thuyet_trinh/README.md) cùng [trình tự quay 7 phút](demo/kich_ban_trinh_bay.md).
 
 Lệnh `.\demo\chay_demo.ps1 -Mau 183` chạy dự đoán CPU và mở hình. Đổi thành `2914` để trình bày ví dụ sai. [Hướng dẫn demo offline](demo/README.md) có lệnh Python thay thế. [Notebook demo](notebooks/06_demo_du_doan.ipynb) có phần so sánh ba mô hình, ảnh dự đoán sai, bản đồ đặc trưng và ma trận nhầm lẫn.
 

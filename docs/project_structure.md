@@ -44,7 +44,7 @@ Phân loại trang phục/
 | `demo/du_doan_anh.py` | In top 3 dự đoán của một ảnh |
 | `demo/so_sanh_mo_hinh.py` | Tạo hình so sánh ba mô hình trên cùng ảnh |
 | `demo/chay_demo.ps1` | Gọi dự đoán và mở hình để trình chiếu trên Windows |
-| `demo/kich_ban_trinh_bay.md` | Trình tự quay 6 phút 20 giây, câu hỏi bảo vệ và chuẩn bị máy |
+| `demo/kich_ban_trinh_bay.md` | Trình tự quay 7 phút, câu hỏi bảo vệ và chuẩn bị máy |
 | `scripts/xem_du_lieu.py` | Xem ảnh, nhãn và pixel |
 | `scripts/dong_goi_colab.py` | Đóng gói mã nguồn để chạy Colab |
 | `utils/kiem_tra_gpu.py` | Kiểm tra môi trường Colab GPU trước khi train |

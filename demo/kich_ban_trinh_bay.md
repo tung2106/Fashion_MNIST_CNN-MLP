@@ -1,24 +1,32 @@
 # Kịch bản demo trước giảng viên
 
-Đề tài: **Phân loại ảnh thời trang bằng CNN**. Giảng viên: **Dương Hiền Thanh**.
+Đề tài: **Phân loại ảnh thời trang bằng CNN**. Giảng viên: **TS. Dương Thị Hiền Thanh**.
 
-## Trình tự quay 6 phút 20 giây
+## Trình tự quay 7 phút
 
-Mở `demo/mo_demo.cmd` trước khi trình bày. Chạy thử ảnh 183, chọn lại **Ảnh #183** để xóa kết quả và ẩn nhãn. Chuyển về slide 1 rồi mới bắt đầu quay. Ứng dụng dùng CPU và các trọng số đã học trên Colab.
+Mở `2_Chay_demo.cmd` trước khi trình bày. Chạy thử ảnh 183, chọn lại **Ảnh #183** để xóa kết quả và ẩn nhãn. Chuyển về slide 1 rồi mới bắt đầu quay. Ứng dụng dùng CPU và các trọng số đã học trên Colab.
 
 | Mốc | Thao tác và lời dẫn |
 |---|---|
-| 0:00–2:15 | Slide 1–4. Nêu đầu vào và đầu ra. Đọc biểu đồ chia tập từ trái sang phải, đơn vị nghìn ảnh. Slide 4 dùng ảnh 183, kênh 0. |
-| 2:15–3:35 | Slide 5–6. Nêu độ chính xác kiểm thử. Chỉ hai nhóm cột trên slide 6. So với điểm ảnh, dùng độ tương phản giúp tách sơ mi và áo khoác tốt hơn nhưng cho kết quả thấp hơn ở cặp sơ mi và áo phông. |
-| 3:35–4:05 | Slide 7. Chỉ cột vàng, 94 trong 227 ảnh sơ mi sai bị nhầm thành áo phông. Kết luận và nêu hướng thử ảnh thực tế. |
-| 4:05–4:15 | Slide 8. Mời cô quan sát hai ảnh rồi nhấn **Alt + Tab** sang trình duyệt đã mở web Streamlit của nhóm. |
-| 4:15–4:55 | Chọn **Ảnh #183**, bấm **Dự đoán**. Chỉ lần lượt ba cột từ trái qua phải. Bấm **Hiện nhãn thật**. MLP chọn áo phông, hai CNN nhận đúng áo sơ mi. |
-| 4:55–5:10 | Mở **Đặc trưng**, giữ **Kênh 0**. Chỉ ảnh gốc, Tích chập 1 rồi Tích chập 4. Màu vàng thể hiện kích hoạt mạnh trong từng bản đồ. Vùng tiếp nhận tăng từ 3 × 3 tới 14 × 14 pixel. |
-| 5:10–5:30 | Chọn **Ảnh #565**, bấm **Dự đoán** và **Hiện nhãn thật**. Chỉ CNN cơ bản nhận đúng sơ mi. CNNPlus chọn áo phông. |
-| 5:30–5:55 | Mở **Che vùng**, bấm **Giảm nhiều nhất**. Chỉ viền vàng ở hàng 2, cột 4 và so sánh hai ảnh. Điểm áo phông giảm từ 58,10% xuống 31,43%, tức 26,67 điểm phần trăm. Áo sơ mi lên đầu. Có 15/49 vị trí làm đổi dự đoán. |
-| 5:55–6:20 | Nhấn **Alt + Tab** về PowerPoint rồi sang slide 9 để chốt hai kết quả vừa chạy trên web. Phép che đo độ nhạy, chưa thể kết luận mô hình đã nhận ra cổ áo. Sang slide 10 cảm ơn cô và dừng ghi. |
+| 0:00–0:21 | Slide 1–2. Giới thiệu đề tài và nội dung báo cáo. |
+| 0:21–1:00 | Slide 3–4. Nêu đầu vào, đầu ra. Đọc số ảnh theo đơn vị nghìn. Chỉ hai chiếc bốt để giải thích lật ảnh. |
+| 1:00–1:30 | Slide 5. MLP dùng cả dãy 784 số. CNN quét từng vùng. Bộ lọc minh họa cho kết quả 4 − 2 = 2. |
+| 1:30–2:00 | Slide 6. CNNPlus tăng từ hai lên bốn lớp tích chập. So sánh hai bản đồ ở kênh 0 của ảnh 183. |
+| 2:00–2:35 | Slide 7. Cross-Entropy đo sai số, lan truyền ngược tính gradient, Adam cập nhật trọng số. |
+| 2:35–3:05 | Slide 8. Chọn CNNPlus có tăng cường ảnh vì Macro-F1 kiểm định đạt 94,30%, cao nhất trong bảy cấu hình thử với seed 42. |
+| 3:05–3:25 | Slide 9. CNNPlus đạt 93,70% trên tập kiểm thử. Có 217 ảnh CNN cơ bản đúng mà CNNPlus sai. |
+| 3:25–3:55 | Slide 10. Chỉ hai ô cùng độ sáng, khác hướng biên. Đo hai hướng trên 49 ô để có 98 giá trị thủ công. |
+| 3:55–4:30 | Slide 11. So sánh mức độ tách lớp trên hai cặp áo. Tương phản giúp ở cặp sơ mi và áo khoác, nhưng kém hơn điểm ảnh ở cặp sơ mi và áo phông. |
+| 4:30–4:40 | Slide 12. Mời cô quan sát hai ảnh, nhấn **Alt + Tab** sang Streamlit. |
+| 4:40–5:15 | Chọn **Ảnh #183**, bấm **Dự đoán**. Chỉ ba cột. Bấm **Hiện nhãn thật**. MLP chọn áo phông, hai CNN nhận đúng sơ mi. |
+| 5:15–5:33 | Mở **Đặc trưng**, giữ **Kênh 0**. So sánh bản đồ ở lớp tích chập 1 và 4. Màu vàng chỉ kích hoạt mạnh trong từng bản đồ. |
+| 5:33–5:50 | Chọn **Ảnh #565**, bấm **Dự đoán** rồi **Hiện nhãn thật**. Chỉ CNN cơ bản nhận đúng. Đây là một trong 217 ảnh đã nêu ở slide 9. |
+| 5:50–6:20 | Mở **Che vùng**, bấm **Giảm nhiều nhất**. Chỉ hàng 2, cột 4. Điểm áo phông giảm từ 58,10% còn 31,43%. Có 15/49 vị trí làm đổi dự đoán. |
+| 6:20–6:35 | Nhấn **Alt + Tab** về slide 12 rồi sang slide 13. So sánh 0 và 15 lần đổi lớp, nêu giới hạn của phép che. |
+| 6:35–6:55 | Slide 14. Chỉ 94 ảnh sơ mi bị nhầm thành áo phông. Nêu hướng thử ảnh điện thoại. |
+| 6:55–7:00 | Slide 15. Cảm ơn cô và dừng ghi hình. |
 
-Nếu ứng dụng gặp lỗi, mở slide 9 và nói rõ đây là kết quả đã lưu. Hình dự phòng gồm [ba dự đoán](../reports/figures/streamlit_183.png), [hai bản đồ](../reports/figures/streamlit_dac_trung_183.png) và [ảnh trước, sau khi che](../reports/figures/streamlit_565.png).
+Nếu ứng dụng gặp lỗi, mở slide 13 và nói rõ đây là kết quả đã lưu. Hình dự phòng gồm [ba dự đoán](../reports/figures/streamlit_183.png), [hai bản đồ](../reports/figures/streamlit_dac_trung_183.png) và [ảnh trước, sau khi che](../reports/figures/streamlit_565.png).
 
 ## Chuẩn bị phương án dự phòng
 
