@@ -1,85 +1,77 @@
-# Phân loại ảnh thời trang bằng CNN trên Fashion-MNIST
+# Phân loại ảnh thời trang bằng CNN
 
-Dự án học sâu phân loại ảnh xám 28×28 thành 10 lớp. CNN là mô hình chính; MLP làm đối chứng. Mã được tổ chức theo chức năng, dùng chung cho huấn luyện, đánh giá và demo.
+**Nhóm 5 · Học phần Trí tuệ nhân tạo · Giảng viên hướng dẫn TS. Dương Thị Hiền Thanh**
 
-## Chạy ngay sau khi clone trên Windows
+Trường Công nghệ Thông tin và Truyền thông, Đại học Công nghiệp Hà Nội
 
-Tải toàn bộ dự án bằng **Code → Download ZIP** rồi giải nén, hoặc dùng Git.
+Nhóm dùng PyTorch để phân loại mỗi ảnh xám 28 × 28 pixel của Fashion-MNIST vào một trong 10 lớp. Trên cùng 10.000 ảnh kiểm thử, CNNPlus nhận đúng **9.370 ảnh (93,70%)**, nhiều hơn CNN cơ bản 159 ảnh và MLP 515 ảnh. Ứng dụng Streamlit cho phép so sánh dự đoán của cả ba mô hình trên từng ảnh.
 
-```powershell
-git clone https://github.com/tung2106/Fashion_MNIST_CNN-MLP.git
-```
+[Báo cáo PDF · 39 trang](reports/ban_nop/Bao_cao_Nhom_5.pdf) · [Bản Word](reports/ban_nop/Bao_cao_Nhom_5.docx) · [PowerPoint · 15 slide](reports/thuyet_trinh/thuyet_trinh_fashion_mnist.pptx) · [Slide PDF](reports/thuyet_trinh/thuyet_trinh_fashion_mnist.pdf) · [Kịch bản 7 phút](demo/kich_ban_trinh_bay.md)
 
-Mở thư mục vừa tải và nhấp đúp **[2_Chay_demo.cmd](2_Chay_demo.cmd)**. Lần đầu cần Internet để cài thư viện và tải **10.000 ảnh kiểm thử cùng nhãn**. Mở giao diện và kiểm tra dòng **10.000 ảnh kiểm thử · CPU**. Có thể chọn ID từ **0 đến 9999**.
+## Chạy demo trên Windows
 
-| Tệp ở thư mục gốc | Khi nào dùng |
-|---|---|
-| [1_Cai_dat.cmd](1_Cai_dat.cmd) | Cài trước buổi trình bày, tải tập kiểm thử và thử ba mô hình. Nếu thiếu Python 3.12 64-bit, tệp sẽ hỏi trước khi cài bằng WinGet. |
-| [2_Chay_demo.cmd](2_Chay_demo.cmd) | Tự gọi cài đặt nếu cần, kiểm tra dữ liệu và mở Streamlit. Giữ cửa sổ lệnh mở, nhấn Ctrl+C để dừng. |
+1. Chọn **Code → Download ZIP** trên GitHub và giải nén, hoặc chạy lệnh dưới đây trong PowerShell.
 
-Sau lần tải thành công, demo chạy ngoại tuyến trên CPU. Nếu tải tập kiểm thử bị gián đoạn, giao diện dùng 8 ảnh mẫu dự phòng. Đóng demo và mở lại khi có mạng để tự tải phần còn thiếu. Xem [chi tiết dữ liệu](demo/README.md#dữ-liệu-khi-đổi-máy) và [hướng dẫn cài đặt](demo/README.md#cài-trên-máy-mới).
+   ```powershell
+   git clone https://github.com/tung2106/Fashion_MNIST_CNN-MLP.git
+   ```
 
-## Cấu trúc dự án
+2. Mở thư mục dự án trên máy và nhấp đúp **[2_Chay_demo.cmd](2_Chay_demo.cmd)**. Lần đầu cần Internet. Chương trình tự gọi trình cài đặt khi cần, tạo môi trường Python 3.12 và tải 10.000 ảnh kiểm thử cùng nhãn. Nếu thiếu Python 64-bit, chọn **C** để cài bằng WinGet.
+3. Khi trình duyệt mở, kiểm tra dòng **10.000 ảnh kiểm thử · CPU**. Bạn có thể nhập ID từ 0 đến 9999. Giữ cửa sổ lệnh mở trong lúc dùng và nhấn `Ctrl+C` để dừng.
 
-| Thư mục | Có gì? | Mở khi cần |
+Ba [bộ trọng số](models/checkpoints/README.md) đã có trong kho mã. Sau khi cài và tải đủ dữ liệu, máy có thể chạy ngoại tuyến trên CPU. Nếu tải dữ liệu bị gián đoạn, ứng dụng có 8 ảnh mẫu dự phòng. Mở lại `2_Chay_demo.cmd` khi có mạng để tải phần còn thiếu.
+
+Bạn chỉ cần chạy riêng [1_Cai_dat.cmd](1_Cai_dat.cmd) nếu muốn chuẩn bị máy trước buổi trình bày. Xem [hướng dẫn cài đặt và xử lý sự cố](demo/README.md#cài-trên-máy-mới).
+
+## Thử hai ảnh áo sơ mi
+
+Chọn một ảnh, bấm **Dự đoán** rồi **Hiện nhãn thật**. Khi đổi ảnh, ứng dụng ẩn kết quả cũ để bạn thử đoán trước.
+
+| Ảnh | Thao tác | Điều cần quan sát |
 |---|---|---|
-| [models](models/README.md) | Kiến trúc MLP/CNN, nạp mô hình, checkpoint đã chọn | Xem mô hình, dùng trọng số cho demo |
-| [data](data/README.md) | Dữ liệu gốc, chia tập, chuẩn hóa, augmentation | Hiểu đầu vào của mô hình |
-| [training](training/README.md) | Vòng học, cấu hình, lựa chọn mô hình | Train trên Colab GPU |
-| [evaluation](evaluation/README.md) | Tính chỉ số, đường học, ma trận nhầm và đặc trưng | Phân tích chất lượng/lỗi |
-| [demo](demo/README.md) | Giao diện Streamlit và lệnh tạo hình offline | Trình bày demo |
-| [reports](reports/README.md) | Báo cáo, bảng và hình đã kiểm chứng | Viết báo cáo, slide |
-| [notebooks](notebooks/README.md) | Notebook học tập và chạy Colab | Thực hành từng bước |
-| [docs](docs/README.md) | Kiến thức nền, hướng dẫn, nguồn tham khảo | Tra cứu |
-| [experiments](experiments/README.md) | Các lần chạy gốc, log, ZIP và source snapshot | Truy vết số liệu |
-| `scripts/`, `tests/`, `utils/` | Lệnh hỗ trợ, kiểm tra và đường dẫn chung | Bảo trì dự án |
-| `archive/` | Bản cũ giữ trên máy để đối chiếu | Xem lịch sử, không chạy như mã hiện hành |
+| **#183** | Xem **So sánh**, sau đó mở [Đặc trưng](reports/figures/streamlit_dac_trung_183.png) | MLP chọn áo phông. Hai CNN nhận đúng áo sơ mi. So sánh vùng kích hoạt ở lớp tích chập 1 và 4 của CNNPlus. |
+| **#565** | Mở [Che vùng](reports/figures/streamlit_565.png), chọn **Giảm nhiều nhất** | Chỉ CNN cơ bản nhận đúng ảnh gốc. Khi che ô hàng 2, cột 4, điểm áo phông của CNNPlus giảm từ 58,10% xuống 31,43% và áo sơ mi lên đầu. |
 
-## Trình bày bằng Streamlit
+![Ứng dụng Streamlit so sánh ba dự đoán cho ảnh áo sơ mi số 183](reports/figures/streamlit_183.png)
 
-Sau khi cài đặt, có thể dùng [2_Chay_demo.cmd](2_Chay_demo.cmd) hoặc chạy lệnh sau tại thư mục gốc.
+Trong hình, CNNPlus gán điểm softmax 81,77% cho lớp áo sơ mi trên **một ảnh**. Độ chính xác 93,70% là tỷ lệ dự đoán đúng trên **toàn bộ tập kiểm thử**. Dự án chưa đánh giá ảnh chụp bằng điện thoại.
+
+## Phương pháp và kết quả
+
+Nhóm chia 60.000 ảnh huấn luyện gốc thành 54.000 ảnh để học và 6.000 ảnh để chọn mô hình, giữ tỷ lệ từng lớp. Tập kiểm thử gồm 10.000 ảnh riêng. Nhóm tính trung bình và độ lệch chuẩn trên tập huấn luyện. Các phép cắt ngẫu nhiên và lật ngang chỉ áp dụng khi huấn luyện những cấu hình có tăng cường dữ liệu.
+
+- **MLP** trải ảnh thành 784 giá trị. **CNN cơ bản** dùng hai lớp tích chập để học các mẫu cục bộ. **CNNPlus** dùng bốn lớp tích chập, BatchNorm và Dropout.
+- **Huấn luyện trên Google Colab GPU** với hàm mất mát Cross-Entropy, bộ tối ưu Adam và tối đa 30 vòng. Trong mỗi lượt, nhóm giữ trọng số có mất mát kiểm định thấp nhất.
+- **Chọn mô hình** bằng Macro-F1 trên 6.000 ảnh kiểm định. CNNPlus có tăng cường dữ liệu đạt **94,30%**, cao nhất trong [7 cấu hình ở seed 42](reports/results/20261104/validation_comparison.csv). Macro-F1 là trung bình điểm F1 của 10 lớp, mỗi lớp có trọng số như nhau.
+
+### Kết quả kiểm thử ở seed 42
+
+| Mô hình | Số ảnh đúng / 10.000 | Độ chính xác | Macro-F1 |
+|---|---:|---:|---:|
+| MLP | 8.855 | 88,55% | 88,55% |
+| CNN cơ bản | 9.211 | 92,11% | 92,09% |
+| CNNPlus có tăng cường dữ liệu | **9.370** | **93,70%** | **93,66%** |
+
+Với cùng cách chia dữ liệu, CNNPlus đạt độ chính xác trung bình **93,80%** qua ba lần huấn luyện với seed 42, 123 và 2026. Độ lệch chuẩn mẫu là 0,091 điểm phần trăm. Bản demo dùng seed 42 đã chọn trước. Xem [bảng kiểm thử](reports/results/20261104/test_comparison.csv), [đối chiếu theo từng ảnh](reports/results/dac_trung/doi_chieu.csv) và [biên bản kiểm tra trên CPU](reports/verification/20261108/bien_ban_kiem_tra.md).
+
+### Mô hình học được gì?
+
+- [Phân tích đặc trưng](reports/results/dac_trung/README.md) so sánh độ sáng, độ tương phản tính thủ công và 128 đặc trưng mạng tự học. Trong 1.200 ảnh kiểm định thuộc hai lớp sơ mi và áo khoác, 1.088 ảnh có đặc trưng CNNPlus gần với lớp của mình hơn theo độ tương đồng cosin trung bình.
+- [Thử che vùng](reports/results/che_vung/README.md) lần lượt che từng ô 4 × 4 pixel trên 1.000 ảnh sơ mi. Có 608 ảnh đổi dự đoán ít nhất một lần trong 49 vị trí. Phép thử cho biết độ nhạy theo vị trí. Một ô làm đổi dự đoán chưa đủ để kết luận bộ phận nào của áo gây nhầm.
+
+## Đọc mã và thực hành
+
+| Mục đích | Tài liệu và mã nguồn |
+|---|---|
+| Hiểu luồng dự án | [Khái niệm cơ bản](docs/README.md) · [Cấu trúc thư mục](docs/project_structure.md) · [Notebook](notebooks/README.md) |
+| Từ ảnh đầu vào đến mô hình | [Dữ liệu](data/README.md) · [Kiến trúc](models/README.md) · [Huấn luyện](training/README.md) · [Đánh giá](evaluation/README.md) |
+| Chạy và kiểm tra | [Demo Streamlit](demo/README.md) · [Kiểm thử](tests/README.md) · [Lệnh hỗ trợ](scripts/README.md) · [Thực nghiệm gốc](experiments/README.md) |
+| Chuẩn bị báo cáo | [Báo cáo và số liệu](reports/README.md) · [Lịch trình chiếu và demo](reports/thuyet_trinh/README.md) · [45 câu ôn vấn đáp](reports/thuyet_trinh/on_van_dap_va_demo.docx) |
+
+Để xem ba lớp CNNPlus chấm điểm cao nhất cho một ảnh mẫu, mở PowerShell tại thư mục gốc sau khi cài đặt.
 
 ```powershell
-.\.venv\Scripts\python.exe -m streamlit run demo/giao_dien.py
+.\.venv\Scripts\python.exe -m demo.du_doan_anh --image demo/examples/sample_183.png
 ```
 
-Chọn **Ảnh #183**, bấm **Dự đoán** rồi **Hiện nhãn thật** để đối chiếu ba cột. Mở **Đặc trưng** để xem ảnh gốc và hai bản đồ của CNNPlus. Với **Ảnh #565**, dự đoán lại, mở nhãn rồi chọn **Che vùng** và **Giảm nhiều nhất**. Ứng dụng dùng 10.000 ảnh kiểm thử hoặc 8 ảnh mẫu khi thiếu bộ dữ liệu. Xem [hướng dẫn](demo/README.md) và [slide trình bày](reports/thuyet_trinh/thuyet_trinh_fashion_mnist.pptx).
-
-## Bắt đầu
-
-Từ thư mục gốc dự án, dùng Python trong môi trường `.venv` đã có:
-
-```powershell
-.\.venv\Scripts\python.exe -m demo.du_doan_anh --image demo/examples/sample_19.png
-```
-
-Lệnh nạp `models/checkpoints/cnn_plus.pt`, trả top-3. Đổi ảnh thành `sample_2914.png` để xem ví dụ đoán sai. Inference có thể chạy CPU; mọi train/smoke/kiểm tra cập nhật trọng số chỉ chạy Colab GPU.
-
-```powershell
-# Chỉ đóng gói mã để upload Colab, không train:
-.\.venv\Scripts\python.exe -m scripts.dong_goi_colab
-```
-
-Upload `experiments/source.zip` rồi dùng [notebook lựa chọn mô hình](notebooks/05_chon_mo_hinh.ipynb). Thư viện khai báo tại [requirements.txt](requirements.txt); không cần cài lại nếu môi trường hiện có vẫn hoạt động.
-
-## Kết quả đã có
-
-Run `selection_20261104_144952_e58647`, train Tesla T4 trên Colab ngày 04/11/2026:
-
-| Mô hình, seed 42 | Accuracy test |
-|---|---:|
-| MLP | 88,55% |
-| CNN cơ bản | 92,11% |
-| CNNPlus + augmentation | **93,70%** |
-
-Cấu hình được chọn bằng validation; 3 seed có accuracy test trung bình 93,80%, độ lệch chuẩn mẫu 0,091 điểm phần trăm. Đọc [báo cáo đánh giá](reports/results/20261104/bao_cao_danh_gia.md). Giữ nguyên split, mô hình và trọng số khi đổi cấu trúc thư mục.
-
-## Chuẩn bị demo và báo cáo
-
-Mở báo cáo đã hiệu đính ở dạng [Word](reports/ban_nop/Bao_cao_Nhom_5.docx) hoặc [PDF](reports/ban_nop/Bao_cao_Nhom_5.pdf). Khi chuẩn bị bảo vệ, xem [15 slide và tài liệu ôn vấn đáp](reports/thuyet_trinh/README.md) cùng [trình tự quay 7 phút](demo/kich_ban_trinh_bay.md).
-
-Lệnh `.\demo\chay_demo.ps1 -Mau 183` chạy dự đoán CPU và mở hình. Đổi thành `2914` để trình bày ví dụ sai. [Hướng dẫn demo offline](demo/README.md) có lệnh Python thay thế. [Notebook demo](notebooks/06_demo_du_doan.ipynb) có phần so sánh ba mô hình, ảnh dự đoán sai, bản đồ đặc trưng và ma trận nhầm lẫn.
-
-[Kiểm tra ngày 08/11/2026](reports/verification/20261108/bien_ban_kiem_tra.md): đã chạy lại 10.000 ảnh test cho mỗi checkpoint MLP/CNN/CNNPlus trên CPU; cả 30.000 nhãn dự đoán khớp kết quả Colab. Kiểm tra mã, chia dữ liệu, chuẩn hóa, bảng chỉ số và checkpoint đều đạt. Đây là kiểm tra suy luận với trọng số đã lưu, không phải lượt huấn luyện mới.
-
-Ba checkpoint demo và ảnh mẫu có sẵn trong GitHub; xem [cài đặt trên máy mới](demo/README.md#cài-trên-máy-mới). ZIP, dữ liệu gốc, các trọng số thực nghiệm khác và hướng dẫn AI giữ local theo `.gitignore`. Các notebook đã lưu trên Drive là bằng chứng lịch sử. Bản mã hiện hành dùng cấu trúc thư mục mới và demo offline; các notebook huấn luyện sau sắp xếp chưa chạy lại trên Colab.
+Nếu muốn thực hiện lại thí nghiệm, dùng `.\.venv\Scripts\python.exe -m scripts.dong_goi_colab` để tạo `experiments/source.zip`. Tải tệp này lên `/content/source.zip` trên Colab, chọn GPU T4 rồi mở [notebook chọn mô hình](notebooks/05_chon_mo_hinh.ipynb). Mọi bước cập nhật trọng số chỉ chạy trên Colab GPU. [Hướng dẫn notebook](notebooks/README.md) nêu rõ các lần chạy đã lưu và phạm vi kiểm tra sau khi tổ chức lại mã.

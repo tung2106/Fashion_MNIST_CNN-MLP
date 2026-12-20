@@ -1,10 +1,14 @@
 # Tài liệu dự án
 
-- `concepts/`: [khái niệm cơ bản dạng Word](concepts/khai_niem_co_ban.docx).
-- `guides/code/`: [cách đọc mã](guides/code/cach_doc_ma_nguon.md), [giao thức](guides/code/giao_thuc_chon_mo_hinh.md), [trạng thái thực nghiệm](guides/code/trang_thai_thuc_nghiem.md).
-- `guides/colab/`: cách dùng Colab và bằng chứng thực hành trước đây.
-- `private/`: đặc tả và hướng dẫn AI nội bộ, không đưa vào Git.
+Nếu mới bắt đầu, hãy đọc hai tài liệu Word đầu tiên rồi thử dự đoán một ảnh trong ứng dụng.
 
-[Cấu trúc và quy tắc đường dẫn](project_structure.md) giải thích cách các phần kết nối. [Báo cáo nhóm hiện tại](../reports/README.md) nằm riêng ở reports.
+| Bạn muốn tìm hiểu | Tài liệu |
+|---|---|
+| Điểm ảnh, nhãn, trọng số, hàm mất mát và chỉ số đánh giá | [Khái niệm cơ bản](concepts/khai_niem_co_ban.docx) |
+| Từ chia dữ liệu đến lưu trọng số và chạy demo | [Quy trình học máy và Colab](concepts/quy_trinh_hoc_may_va_colab.docx) |
+| Cách các tệp Python gọi nhau | [Cấu trúc dự án](project_structure.md) · [Cách đọc mã](guides/code/cach_doc_ma_nguon.md) |
+| Các bước thực hành | [Hướng dẫn notebook](../notebooks/README.md) · [Cách chạy trên Colab](guides/colab/cach_chay_notebook.md) |
+| Cách so sánh và chọn mô hình | [Giao thức lựa chọn](guides/code/giao_thuc_chon_mo_hinh.md) · [Kết quả thực nghiệm](guides/code/trang_thai_thuc_nghiem.md) |
+| Thuyết trình và thử nghiệm trên web | [Báo cáo và slide](../reports/README.md) · [Hướng dẫn demo](../demo/README.md) |
 
-Mã nguồn và báo cáo nhóm trước giữ riêng ngoài dự án tại `D:\Tham khảo nhóm trước`, không thuộc nội dung bàn giao của nhóm hiện tại.
+Ứng dụng trên máy dùng các trọng số đã lưu. Khi thực hành huấn luyện hoặc chạy ô cập nhật trọng số, hãy dùng Google Colab với GPU.

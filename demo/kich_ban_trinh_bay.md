@@ -32,12 +32,12 @@ Nếu ứng dụng gặp lỗi, mở slide 13 và nói rõ đây là kết quả
 
 1. Mở đúng thư mục dự án trong VS Code. Ba checkpoint `mlp.pt`, `cnn.pt`, `cnn_plus.pt` trong `models/checkpoints/` và ảnh mẫu đã có trong GitHub theo bản bàn giao ngày 08/11/2026.
 2. Trên máy mới, cài theo [README demo](README.md), rồi chạy thử hai lệnh dưới. Demo không cần toàn bộ dữ liệu gốc hoặc artifact train.
-3. Chạy thử hai ảnh 183 và 2914. Giữ hai hình trong `demo/output/` làm phương án dự phòng.
+3. Chạy thử hai ảnh 183 và 565. Giữ hai hình trong `demo/output/` làm phương án dự phòng cho phần so sánh. Slide 13 có sẵn kết quả che vùng.
 4. Mở [bộ thuyết trình và ôn vấn đáp](../reports/thuyet_trinh/README.md). Phần dưới dùng để thử máy và luyện trả lời, nằm ngoài thời gian quay.
 
 ```powershell
 .\demo\chay_demo.ps1 -Mau 183
-.\demo\chay_demo.ps1 -Mau 2914
+.\demo\chay_demo.ps1 -Mau 565
 ```
 
 Nếu PowerShell chặn chạy tệp `.ps1`, dùng trực tiếp hai lệnh dưới; không cần đổi chính sách máy:
@@ -47,7 +47,7 @@ Nếu PowerShell chặn chạy tệp `.ps1`, dùng trực tiếp hai lệnh dư�
 Invoke-Item -LiteralPath 'demo/output/sample_183.png'
 ```
 
-Đổi `183` thành `2914` ở cả hai dòng để mở ví dụ sai. Để thử mà không mở cửa sổ ảnh, thêm `-KhongMoAnh` vào lệnh `chay_demo.ps1`.
+Đổi `183` thành `565` ở cả hai dòng để mở ảnh sơ mi mà CNNPlus nhận nhầm. Ảnh `2914` là ví dụ bổ sung trong [notebook thực hành](../notebooks/06_demo_du_doan.ipynb). Để thử mà không mở cửa sổ ảnh, thêm `-KhongMoAnh` vào lệnh `chay_demo.ps1`.
 
 ## Những câu cần giải thích được
 

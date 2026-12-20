@@ -1,16 +1,33 @@
-# Báo cáo và kết quả trình bày
+# Báo cáo và thuyết trình của Nhóm 5
 
-- **Báo cáo đã hiệu đính** gồm [bản Word](ban_nop/Bao_cao_Nhom_5.docx) và [bản PDF 39 trang](ban_nop/Bao_cao_Nhom_5.pdf).
-- [Bộ thuyết trình và tài liệu ôn vấn đáp](thuyet_trinh/README.md) gồm 15 slide và 45 câu hỏi ôn tập. Slide 2 giới thiệu sáu chương của báo cáo. Slide 5–8 giải thích mô hình, cách huấn luyện và chọn cấu hình. Slide 9–11 phân tích kết quả và đặc trưng. Slide 12–13 minh họa hai ảnh trên Streamlit.
-- Bìa không đánh số. Lời nói đầu, mục lục và hai danh mục nằm ở trang i–v. Chương 1 bắt đầu từ trang 1.
-- Trang 4–5 so sánh MLP với CNN. Trang 14–16 trình bày cách kiểm tra ảnh trùng và thiết kế đặc trưng. Trang 25–30 phân tích lỗi, điểm softmax, đặc trưng, phép che vùng và ứng dụng Streamlit. Tài liệu tham khảo nằm ở trang 32–33.
-- [Cách tính và số liệu bổ sung](results/dac_trung/README.md) cho mục 3.2, 4.4, 5.5, 5.6 và Bảng 5.5 gồm mã đối chiếu và ba bảng CSV.
-- [Phân tích che vùng](results/che_vung/README.md) và [kết quả định lượng](results/che_vung/shirt.json) dùng ở mục 5.9, cùng ảnh chụp Streamlit tại mục 5.10.
-- [Biên bản kiểm tra ngày 08/11/2026](verification/20261108/bien_ban_kiem_tra.md): kiểm tra mã, dữ liệu, checkpoint và chạy lại 10.000 ảnh test cho mỗi mô hình.
-- [Trình tự quay 7 phút](../demo/kich_ban_trinh_bay.md) gồm các thao tác trình chiếu, câu hỏi thường gặp và phương án dự phòng.
-- [Thông tin nhóm](thong_tin_nhom.json): tên đề tài, giảng viên, họ tên và mã sinh viên.
-- [results/20261104/bao_cao_danh_gia.md](results/20261104/bao_cao_danh_gia.md): đánh giá đã chạy, 7 cấu hình, 3 seed, lỗi, đặc trưng và đối chiếu góp ý của cô.
-- `results/20261104/`: bảng CSV/JSON, đường học, ma trận và feature maps cùng run/checkpoint.
-- `figures/`: hình minh họa bổ sung cho báo cáo; không thay thế hoặc sửa kết quả gốc trong `results/`.
+**Phân loại ảnh thời trang bằng CNN** · Học phần Trí tuệ nhân tạo
 
-Đây là các bản kết quả đã chọn để đưa vào Git. Log đầy đủ, weights, splits và ZIP gốc nằm ở `experiments/runs/` trên máy; không sửa số liệu để làm báo cáo. Báo cáo và mã nhóm trước giữ riêng tại `D:\Tham khảo nhóm trước`, ngoài dự án này.
+Giảng viên hướng dẫn **TS. Dương Thị Hiền Thanh**
+
+Trường Công nghệ Thông tin và Truyền thông, Đại học Công nghiệp Hà Nội
+
+## Tài liệu nộp và trình bày
+
+| Tài liệu | Mở tệp |
+|---|---|
+| Báo cáo gồm 6 chương | [PDF · 39 trang](ban_nop/Bao_cao_Nhom_5.pdf) · [Word](ban_nop/Bao_cao_Nhom_5.docx) |
+| Bài thuyết trình | [PowerPoint · 15 slide có ghi chú](thuyet_trinh/thuyet_trinh_fashion_mnist.pptx) · [PDF dự phòng](thuyet_trinh/thuyet_trinh_fashion_mnist.pdf) |
+| Báo cáo kèm demo trong 7 phút | [Lịch trình theo slide](thuyet_trinh/README.md) · [Kịch bản và thao tác trên Streamlit](../demo/kich_ban_trinh_bay.md) |
+| Ôn tập | [45 câu hỏi vấn đáp và hướng dẫn demo](thuyet_trinh/on_van_dap_va_demo.docx) |
+| Thông tin nhóm | [Thành viên, mã sinh viên và giảng viên](thong_tin_nhom.json) |
+
+Khi quay video, sau slide 12 chuyển sang [ứng dụng Streamlit](../demo/README.md) lúc **4:40**. Dùng ảnh **#183** để xem đặc trưng và **#565** để thử che vùng. Lúc **6:20**, quay về slide 13 để đối chiếu kết quả và kết luận.
+
+## Tra cứu nội dung và số liệu
+
+Số trang dưới đây là số in ở chân trang. Bìa không đánh số. Phần đầu dùng số La Mã i–v. Chương 1 bắt đầu từ trang 1.
+
+| Nội dung | Bằng chứng trong dự án |
+|---|---|
+| So sánh MLP và CNN, trang 4–5 | [Sơ đồ hai mô hình](figures/mlp_va_cnn_xu_ly_anh.png) · [Kiến trúc CNNPlus](figures/kien_truc_cnnplus.png) |
+| Dữ liệu và thiết kế đặc trưng, trang 14–16 | [Tiền xử lý và tăng cường dữ liệu](figures/tien_xu_ly_va_augmentation.png) · [Kiểm tra trùng ảnh](results/dac_trung/nguon.json) |
+| Chọn cấu hình và đánh giá, chương 5 | [Bảng kiểm định](results/20261104/validation_comparison.csv) · [Bảng kiểm thử](results/20261104/test_comparison.csv) · [Kết quả thí nghiệm ban đầu](results/20261104/bao_cao_danh_gia.md) |
+| Phân tích lỗi và đặc trưng, mục 5.5–5.8 | [Đối chiếu từng ảnh, điểm softmax và cách tính Bảng 5.5](results/dac_trung/README.md) |
+| Che vùng và giao diện, mục 5.9–5.10 | [Phép đo trên 1.000 ảnh sơ mi](results/che_vung/README.md) · [Ảnh #183](figures/streamlit_183.png) · [Ảnh #565](figures/streamlit_565.png) |
+
+[Biên bản kiểm tra trên CPU](verification/20261108/bien_ban_kiem_tra.md) đối chiếu 30.000 dự đoán với kết quả Colab. Kho mã có [ba bộ trọng số để demo](../models/checkpoints/README.md). Các tệp chia dữ liệu, nhật ký và ZIP của từng lần huấn luyện được lưu riêng theo [hướng dẫn thực nghiệm](../experiments/README.md).
